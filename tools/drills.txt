@@ -73,3 +73,27 @@
 3|他 对 音乐 很 有 兴趣|Er interessiert sich sehr für Musik.|对 … 有兴趣
 3|我 觉得 汉语 比 英语 难|Ich finde Chinesisch schwerer als Englisch.|觉得 + 比
 3|请 你 把 窗户 打开|Mach bitte das Fenster auf.|把 + Ergebnis
+4|他 连 饭 都 忘 了 吃|Er hat sogar das Essen vergessen.|连 … 都
+4|她 不但 聪明 而且 很 努力|Sie ist nicht nur klug, sondern auch fleißig.|不但 … 而且
+4|即使 下雨 我们 也 去|Selbst wenn es regnet, gehen wir.|即使 … 也
+4|只要 努力 就 能 成功|Wenn man sich anstrengt, kann man Erfolg haben.|只要 … 就
+4|无论 你 去 哪儿 我 都 支持 你|Egal wohin du gehst, ich unterstütze dich.|无论 … 都
+4|既然 累 了 就 早点 休息|Wenn du schon müde bist, ruh dich früh aus.|既然 … 就
+4|尽管 很 累 他 还是 坚持 工作|Obwohl er müde war, arbeitete er weiter.|尽管 … 还是
+4|快 走 吧 否则 要 迟到 了|Beeil dich, sonst kommen wir zu spät.|否则
+4|请 把 书 放 在 桌子 上|Leg das Buch bitte auf den Tisch.|把 + 在
+4|我 的 自行车 被 偷走 了|Mein Fahrrad wurde gestohlen.|被-Passiv
+4|你 是 什么 时候 到 的|Wann bist du angekommen?|是 … 的
+4|这么 多 菜 我们 吃 不 完|So viel Essen schaffen wir nicht.|Möglichkeitskomplement
+4|现在 走 还 来得及 赶 火车|Wenn wir jetzt gehen, erreichen wir den Zug noch.|来得及
+4|他 喜欢 一边 吃饭 一边 看 电视|Er isst gern und sieht dabei fern.|一边 … 一边
+4|我 一 回家 就 开始 做饭|Sobald ich heimkomme, koche ich.|一 … 就
+4|难道 你 不 知道 吗|Weißt du das etwa nicht?|难道 … 吗
+4|今年 的 价格 是 去年 的 两倍|Der Preis ist doppelt so hoch wie letztes Jahr.|倍
+4|这个 消息 使 大家 很 高兴|Diese Nachricht hat alle gefreut.|使
+4|她 很 有 钱 却 不 快乐|Sie hat viel Geld, ist aber nicht glücklich.|却
+4|由于 下雪 飞机 晚点 了|Wegen Schnee hat das Flugzeug Verspätung.|由于
+4|他 把 行李 搬 到 了 楼上|Er hat das Gepäck nach oben getragen.|把 + 到
+4|你 说 下去 我 在 听|Sprich weiter, ich höre zu.|下去
+4|孩子 一 看见 妈妈 就 哭 了|Das Kind weinte, sobald es die Mutter sah.|一 … 就
+4|听到 这个 笑话 大家 都 笑 了 起来|Beim Witz fingen alle an zu lachen.|起来

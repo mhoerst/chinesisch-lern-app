@@ -3,13 +3,13 @@ function pyArr(zh){const out=[];for(const part of zh.match(/[\u4e00-\u9fff]+|[^\
 // Korrekturen für Mehrdeutigkeiten, die pinyin-pro im Satzkontext falsch liest: [Satz, Zeichenindex, Lesung]
 const PYFIX=[['他教我们数学。',1,'jiāo'],['他高兴地说：“谢谢！”',3,'de'],['他高兴地说谢谢',3,'de'],['你长得像你爸爸。',1,'zhǎng']];
 const _pyArr=pyArr; const pyArr2=zh=>{const a=_pyArr(zh);for(const [z,i,r] of PYFIX) if(z===zh) a[i]=r;return a;};
-const FILES=['vocab.txt','vocab-add12.txt','vocab3a.txt'];
+const FILES=['vocab.txt','vocab-add12.txt','vocab3a.txt','vocab4a.txt','vocab4b.txt','vocab4c.txt'];
 const LEVEL_FIX={火车站:1,零:1,日:1,说话:1,宾馆:3,面条:3,铅笔:3,虽然:3,为什么:3}; // HSK-2.0-Liste (2 Quellen) weicht von der alten Einordnung ab
 const REF=JSON.parse(fs.readFileSync('tools/hsk-ref.json','utf8')); const refSet=new Set(REF.words.map(w=>w.h));
 let level=0; const words=[]; const problems=[];
 for(const f of FILES) for(const l of fs.readFileSync('tools/'+f,'utf8').split('\n').filter(Boolean)){ if(l[0]==='#'){level=+l.slice(1);continue;}
   const [zh,py,de,ex,exde]=l.split('|'); const syl=py.split(' ').map(mark);
-  const lvl=LEVEL_FIX[zh]??level; const extra=!refSet.has(zh);
+  const lvl=LEVEL_FIX[zh]??level; const extra=lvl<4&&!refSet.has(zh);
   if([...zh].length!==syl.length) problems.push('len '+zh);
   if(!ex.includes(zh.replace(/儿$/,'')) && !['打电话'].includes(zh)) problems.push('ex lacks '+zh);
   // cross-check against pinyin-pro (tone-number form, ignoring neutral tone & sandhi differences)
@@ -29,7 +29,7 @@ fs.writeFileSync('site/data/vocab.js','export const VOCAB='+JSON.stringify(words
 fs.writeFileSync('site/data/strokes.json',JSON.stringify(strokes));
 fs.copyFileSync('node_modules/hanzi-writer/dist/hanzi-writer.min.js','site/vendor/hanzi-writer.min.js');
 fs.copyFileSync('node_modules/hanzi-writer-data/ARPHICPL.TXT','site/vendor/hanzi-writer-data-ARPHICPL.txt');
-const gr=JSON.parse(fs.readFileSync('tools/grammar.json','utf8')).map((g,i)=>({id:i+1,...g,ex:g.ex.map(([zh,de])=>({zh,py:pyArr2(zh),de}))}));
+const G4=(await import('./grammar4.mjs')).default; const gr=[...JSON.parse(fs.readFileSync('tools/grammar.json','utf8')),...G4].map((g,i)=>({id:i+1,...g,ex:g.ex.map(([zh,de])=>({zh,py:pyArr2(zh),de}))}));
 fs.writeFileSync('site/data/grammar.js','export const GRAMMAR='+JSON.stringify(gr)+';\n');
 console.log('grammar',gr.length); gr.forEach(g=>g.ex.forEach(e=>{if(e.py.length!==[...e.zh].length)console.log('LEN',e.zh)}));
 // ---- Satzbau-Übungen ----
