@@ -27,8 +27,8 @@ export function install(ctx) {
     if (!dstate.run) {
       const done = Object.keys(d.done).length;
       main.innerHTML = `<h1>Satzbau</h1><p class="sub">Bringe die Wörter in die richtige Reihenfolge. Das trainiert die chinesische Wortstellung (Zeit – Ort – Verb, 把, 被, 比 …).</p>
-      <div class="seg">${[[0, 'Alle'], [1, 'HSK 1'], [2, 'HSK 2'], [3, 'HSK 3']].map(([l, n]) => `<button data-l="${l}" aria-pressed="${dstate.lvl === l}">${n}</button>`).join('')}</div>
-      <div class="card"><p class="small" style="margin-top:0">${DRILLS.length} Sätze (HSK 1: ${DRILLS.filter(x => x.lvl === 1).length}, HSK 2: ${DRILLS.filter(x => x.lvl === 2).length}, HSK 3: ${DRILLS.filter(x => x.lvl === 3).length}). Bisher gelöst: ${done}. Bisher richtig im ersten Versuch: ${d.n ? Math.round(100 * d.c / d.n) + ' %' : '–'}.</p><button class="primary block" id="go">10 Sätze üben</button></div>`;
+      <div class="seg">${[[0, 'Alle'], [1, 'HSK 1'], [2, 'HSK 2'], [3, 'HSK 3'], [4, 'HSK 4']].map(([l, n]) => `<button data-l="${l}" aria-pressed="${dstate.lvl === l}">${n}</button>`).join('')}</div>
+      <div class="card"><p class="small" style="margin-top:0">${DRILLS.length} Sätze (HSK 1: ${DRILLS.filter(x => x.lvl === 1).length}, HSK 2: ${DRILLS.filter(x => x.lvl === 2).length}, HSK 3: ${DRILLS.filter(x => x.lvl === 3).length}, HSK 4: ${DRILLS.filter(x => x.lvl === 4).length}). Bisher gelöst: ${done}. Bisher richtig im ersten Versuch: ${d.n ? Math.round(100 * d.c / d.n) + ' %' : '–'}.</p><button class="primary block" id="go">10 Sätze üben</button></div>`;
       main.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { dstate.lvl = +b.dataset.l; views.satz(main); });
       $('#go').onclick = () => { dstate.run = { list: L.pickDrills(DRILLS, dstate.lvl, 10, d.done), i: 0, ok: 0, tries: 0 }; views.satz(main); };
       return;
@@ -72,7 +72,7 @@ export function install(ctx) {
     if (!tstate.run) {
       const lv = l => CHARS.filter(c => !l || ctx.charLvl(c) === l).length;
       main.innerHTML = `<h1>Strichfolge-Training</h1><p class="sub">Erst schätzen, dann schreiben: Wie viele Striche hat das Zeichen? Danach schreibst du es Strich für Strich nach – mit Hinweis nach Fehlern.</p>
-      <div class="seg">${[[0, 'Alle'], [1, 'HSK 1'], [2, 'HSK 2'], [3, 'HSK 3']].map(([l, n]) => `<button data-l="${l}" aria-pressed="${tstate.lvl === l}">${n} (${lv(l)})</button>`).join('')}</div>
+      <div class="seg">${[[0, 'Alle'], [1, 'HSK 1'], [2, 'HSK 2'], [3, 'HSK 3'], [4, 'HSK 4']].map(([l, n]) => `<button data-l="${l}" aria-pressed="${tstate.lvl === l}">${n} (${lv(l)})</button>`).join('')}</div>
       <div class="card"><p class="small" style="margin-top:0">Bisher: ${ss.chars} Zeichen geschrieben, ${ss.mistakes} Fehlstriche, Strichzahl geschätzt: ${ss.guessN ? Math.round(100 * ss.guessC / ss.guessN) + ' % richtig' : '–'}.</p><button class="primary block" id="go">8 Zeichen üben</button></div>
       <p class="muted small">Strichdaten: Make Me a Hanzi (Arphic Public License) über Hanzi Writer Data; Software: Hanzi Writer (MIT). Siehe <a href="#/about">Quellen & Lizenzen</a>.</p>`;
       main.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { tstate.lvl = +b.dataset.l; views.strich(main); });
@@ -125,7 +125,7 @@ export function install(ctx) {
   views.about = main => {
     const n = l => VOCAB.filter(w => w.lvl === l && !w.extra).length;
     main.innerHTML = `<h1>Quellen & Lizenzen</h1>
-    <div class="card"><h3>Wortliste</h3><p class="small">HSK 2.0 (Hanban, 2012), Stufen 1–3: ${n(1)} + ${n(2)} + ${n(3)} Einträge (Stufe 2 enthält Mehrfach-Einträge der offiziellen Liste). Abgeglichen mit zwei offenen Veröffentlichungen: <b>clem109/hsk-vocabulary</b> (MIT) und <b>drkameleon/complete-hsk-vocabulary</b> (MIT). Deutsche Bedeutungen und Beispielsätze sind eigene Texte für diese App. Einträge ohne Listen-Zugehörigkeit sind in der App als Zusatz geführt (${VOCAB.filter(w => w.extra).length}).</p></div>
+    <div class="card"><h3>Wortliste</h3><p class="small">HSK 2.0 (Hanban, 2012), Stufen 1–4: ${n(1)} + ${n(2)} + ${n(3)} + ${n(4)} Einträge (Stufe 2 enthält Mehrfach-Einträge der offiziellen Liste). Abgeglichen mit zwei offenen Veröffentlichungen: <b>clem109/hsk-vocabulary</b> (MIT) und <b>drkameleon/complete-hsk-vocabulary</b> (MIT). Deutsche Bedeutungen und Beispielsätze sind eigene Texte für diese App. Einträge ohne Listen-Zugehörigkeit sind in der App als Zusatz geführt (${VOCAB.filter(w => w.extra).length}).</p></div>
     <div class="card"><h3>Strichdaten</h3><p class="small"><b>Make Me a Hanzi</b> (Arphic Public License, © 1999 Arphic Technology), über <b>Hanzi Writer Data</b>. Die Lizenz liegt in der App: <a href="vendor/hanzi-writer-data-ARPHICPL.txt">ARPHICPL</a>. Die Strichdaten werden unverändert verwendet.</p></div>
     <div class="card"><h3>Zeichen-Bausteine (Merkhilfen)</h3><p class="small">Zerlegung aus <b>Make Me a Hanzi dictionary.txt</b> (abgeleitet von Unihan und CJKlib; GNU LGPL, Lizenztext siehe <a href="vendor/makemeahanzi-COPYING.txt">COPYING</a>).</p></div>
     <div class="card"><h3>Software</h3><p class="small"><b>Hanzi Writer</b> © David Chanin, MIT-Lizenz (<a href="vendor/hanzi-writer-LICENSE.txt">Lizenztext</a>). Pinyin-Prüfung beim Build: pinyin-pro (MIT).</p></div>`;

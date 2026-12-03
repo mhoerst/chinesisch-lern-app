@@ -5,6 +5,7 @@ import * as store from './store.js';
 import * as speech from './speech.js';
 import * as L from './logic.js';
 import { install as installMore } from './more.js';
+import { install as installListen } from './listen.js';
 import { TONE_SETS, SANDHI, TONES, RADICALS, STROKE_RULES } from './extra.js';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -42,7 +43,7 @@ function dueList(now = Date.now()) {
 function stats() {
   const log = st().log, now = Date.now(); let n = 0, c = 0;
   for (let i = 0; i < 30; i++) { const e = log[S.dayKey(now - i * S.DAY)]; if (e) { n += e.n; c += e.c; } }
-  const lv = [1, 2, 3].map(l => { const ws = VOCAB.filter(w => w.lvl === l); return { l, total: ws.length, learned: ws.filter(w => isWordLearned(w.id)).length, seen: ws.filter(w => st().introduced[w.id]).length }; });
+  const lv = [1, 2, 3, 4].map(l => { const ws = VOCAB.filter(w => w.lvl === l); return { l, total: ws.length, learned: ws.filter(w => isWordLearned(w.id)).length, seen: ws.filter(w => st().introduced[w.id]).length }; });
   return { n, acc: n ? Math.round(100 * c / n) : null, lv, streak: S.streak(log, now), today: log[S.dayKey()] || { n: 0, c: 0, nw: 0 } };
 }
 
@@ -51,7 +52,7 @@ function applyTheme() { document.documentElement.dataset.theme = st().settings.t
 
 // ---------- nav / router ----------
 const TABS = [['home', '首', 'Start'], ['learn', '学', 'Lernen'], ['tones', '声', 'Töne'], ['write', '写', 'Schreiben'], ['more', '更', 'Mehr']];
-const PARENT = { grammar: 'more', vocab: 'more', settings: 'more', satz: 'more', evening: 'home', strich: 'write', about: 'more' };
+const PARENT = { hoeren: 'more', grammar: 'more', vocab: 'more', settings: 'more', satz: 'more', evening: 'home', strich: 'write', about: 'more' };
 function renderNav(active) {
   $('#nav').innerHTML = `<div class="brand zh">汉语 <span style="font-weight:500;font-size:14px;color:var(--mut)">Hanyu</span></div>` +
     TABS.map(([k, ic, l]) => `<a href="#/${k}" ${(PARENT[active] || active) === k ? 'aria-current="page"' : ''}><span class="ic">${ic}</span>${l}</a>`).join('');
@@ -74,7 +75,7 @@ views.home = main => {
   const max = Math.max(5, ...days.map(d => d.n));
   const left = VOCAB.length - seenAll, eta = st().settings.newPerDay ? Math.ceil(left / st().settings.newPerDay) : 0;
   main.innerHTML = `
-  <h1>Willkommen zurück 👋</h1><p class="sub">Chinesisch von null – HSK 1 bis 3, in kleinen täglichen Schritten.</p>
+  <h1>Willkommen zurück 👋</h1><p class="sub">Chinesisch von null – HSK 1 bis 4, in kleinen täglichen Schritten.</p>
   <div class="card row" style="gap:18px">
     <div class="ring" style="--p:${p}"><div><span><b>${s.today.n}</b><br><small>von ${goal}</small></span></div></div>
     <div class="sp"><h3>Tagesziel</h3><p class="muted small" style="margin:0 0 10px">${p >= 100 ? '🎉 Geschafft! Jede weitere Karte ist Bonus.' : `Noch ${goal - s.today.n} Wiederholungen bis zum Ziel.`}</p>
@@ -234,7 +235,7 @@ views.write = main => {
   const el = $('#wv');
   if (wstate.tab === 'chars') {
     const list = CHARS.filter(c => !wstate.lvl || charLvl(c) === wstate.lvl);
-    el.innerHTML = `<div class="row" style="margin-bottom:12px">${[[0, 'Alle'], [1, 'HSK 1'], [2, 'HSK 2'], [3, 'HSK 3']].map(([l, n]) => `<button data-l="${l}" aria-pressed="${wstate.lvl === l}" class="${wstate.lvl === l ? 'primary' : ''}" style="min-height:38px;padding:6px 14px">${n}</button>`).join('')}<span class="sp"></span><button id="rnd">🎲 Zufällig üben</button></div>
+    el.innerHTML = `<div class="row" style="margin-bottom:12px">${[[0, 'Alle'], [1, 'HSK 1'], [2, 'HSK 2'], [3, 'HSK 3'], [4, 'HSK 4']].map(([l, n]) => `<button data-l="${l}" aria-pressed="${wstate.lvl === l}" class="${wstate.lvl === l ? 'primary' : ''}" style="min-height:38px;padding:6px 14px">${n}</button>`).join('')}<span class="sp"></span><button id="rnd">🎲 Zufällig üben</button></div>
     <p class="muted small">${list.length} Zeichen – tippe eins an.</p><div class="chars zh">${list.map(c => `<button data-c="${c}" class="${st().writing[c] ? 'done' : ''}">${c}</button>`).join('')}</div>`;
     el.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { wstate.lvl = +b.dataset.l; views.write(main); });
     el.querySelectorAll('[data-c]').forEach(b => b.onclick = () => charDialog(b.dataset.c));
@@ -272,7 +273,8 @@ async function charDialog(c, random) {
 // ---------- MORE / GRAMMAR / VOCAB / SETTINGS ----------
 views.more = main => {
   main.innerHTML = `<h1>Mehr</h1><div class="list card" style="padding:4px 16px">
-  <a class="item" href="#/grammar"><span class="h">📘</span><span class="m"><b>Grammatik</b><br>${GRAMMAR.length} Kurzlektionen für HSK 1–3</span></a>
+  <a class="item" href="#/grammar"><span class="h">📘</span><span class="m"><b>Grammatik</b><br>${GRAMMAR.length} Kurzlektionen für HSK 1–4</span></a>
+  <a class="item" href="#/hoeren"><span class="h">🎧</span><span class="m"><b>Hörtraining</b><br>Zeichen wählen, Pinyin tippen, Töne unterscheiden, Diktat</span></a>
   <a class="item" href="#/satz"><span class="h">🧩</span><span class="m"><b>Satzbau-Übungen</b><br>Wörter in die richtige Reihenfolge bringen</span></a>
   <a class="item" href="#/evening"><span class="h">🌙</span><span class="m"><b>Abend-Wiederholung</b><br>Die Wörter, die heute daneben gingen</span></a>
   <a class="item" href="#/about"><span class="h">ℹ️</span><span class="m"><b>Quellen & Lizenzen</b><br>Wortliste, Strichdaten, Software</span></a>
@@ -286,7 +288,7 @@ views.grammar = main => {
   main.querySelectorAll('[data-gd]').forEach(cb => cb.onchange = () => { st().grammarDone[cb.dataset.gd] = cb.checked || undefined; if (!cb.checked) delete st().grammarDone[cb.dataset.gd]; store.save(); });
 };
 views.vocab = main => {
-  main.innerHTML = `<h1>Wortschatz</h1><p class="sub">${VOCAB.length} Wörter · HSK 1: ${VOCAB.filter(w => w.lvl === 1).length} · HSK 2: ${VOCAB.filter(w => w.lvl === 2).length} · HSK 3: ${VOCAB.filter(w => w.lvl === 3).length}</p><input type="search" id="q" placeholder="Suchen (Hanzi, Pinyin, Deutsch)…" aria-label="Suchen"><div id="vl" class="list" style="margin-top:10px"></div>`;
+  main.innerHTML = `<h1>Wortschatz</h1><p class="sub">${VOCAB.length} Wörter · HSK 1: ${VOCAB.filter(w => w.lvl === 1).length} · HSK 2: ${VOCAB.filter(w => w.lvl === 2).length} · HSK 3: ${VOCAB.filter(w => w.lvl === 3).length} · HSK 4: ${VOCAB.filter(w => w.lvl === 4).length}</p><input type="search" id="q" placeholder="Suchen (Hanzi, Pinyin, Deutsch)…" aria-label="Suchen"><div id="vl" class="list" style="margin-top:10px"></div>`;
   const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const draw = () => { const q = norm($('#q').value.trim()); const l = VOCAB.filter(w => !q || w.h.includes(q) || norm(w.s.map(x => x.py).join('')).includes(q.replace(/\s/g, '')) || norm(w.de).includes(q)).slice(0, 120);
     $('#vl').innerHTML = l.map(w => `<button class="item" data-w="${w.id}"><span class="h zh">${hzHtml(w)}</span><span class="m"><b>${pyHtml(w)}</b><br>${esc(w.de)}</span><span class="tag">${w.lvl}</span>${isWordLearned(w.id) ? '✅' : ''}</button>`).join('') || '<p class="muted">Nichts gefunden.</p>'; 
@@ -333,6 +335,7 @@ views.settings = main => {
 
 // ---------- boot ----------
 const more = installMore({ $, esc, st, store, S, VOCAB, CHARS, BYID, views, ruby, pyHtml, hzHtml, speakBtn, toast, shuffle, loadStrokes, charLvl, cleanups, say, audioNotice });
+installListen({ $, esc, st, store, VOCAB, views, hzHtml, pyHtml, toast, shuffle, cleanups });
 store.load(); applyTheme();
 window.__hanyu = { store, S, VOCAB, views };
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});

@@ -67,3 +67,4 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .chip{font-size:24px;padding:8px 14px;min-height:46px;border-radius:12px}
 .chip:active{transform:scale(.97)}
+[hidden]{display:none!important}
