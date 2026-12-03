@@ -1,0 +1,20 @@
+# Static PWA: tests run on every pipeline, GitLab Pages publishes ./site on the default branch.
+stages: [test, deploy]
+
+unit-tests:
+  stage: test
+  image: node:22-alpine
+  script:
+    - node --test tests/srs.test.js tests/data.test.js
+
+pages:
+  stage: deploy
+  image: alpine:3.20
+  script:
+    - mkdir -p public
+    - cp -r site/. public/
+    - ls public
+  artifacts:
+    paths: [public]
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
