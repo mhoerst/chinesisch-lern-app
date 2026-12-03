@@ -115,6 +115,53 @@ await step('mnemonic: components shown, own story saved and shown on the card ba
 });
 await step('about: sources and licenses page', async () => { await page.goto(base + '#/about'); await page.waitForSelector('h1'); assert.match(await page.textContent('main'), /Arphic/); await shot('37-about'); const r = await page.request.get(base + 'vendor/hanzi-writer-data-ARPHICPL.txt'); assert.equal(r.status(), 200); });
 await step('settings: learning-method toggles persist', async () => { await page.goto(base + '#/settings'); await page.waitForSelector('#pred'); await page.evaluate(() => document.querySelector('#pred').click()); assert.equal(await page.evaluate(() => window.__hanyu.store.get().settings.predict), false); await page.evaluate(() => document.querySelector('#pred').click()); await shot('38-settings-methods'); });
+
+// ---- HSK 4 + Hörtraining ----
+const said = () => page.evaluate(() => window.__said.slice());
+await step('hsk4: vocabulary list shows 594 HSK-4 words, strokes and grammar level', async () => {
+  await page.goto(base + '#/vocab'); await page.reload(); await page.waitForSelector('#vl'); await page.waitForTimeout(300); assert.match(await page.textContent('main'), /HSK 4: 594/); await page.fill('#q', '意见'); await page.waitForTimeout(300);  await page.click('#vl .item >> nth=0'); await shot('40-hsk4-word'); await page.keyboard.press('Escape');
+  await page.goto(base + '#/write'); await page.reload(); await page.waitForSelector('.chars'); await page.click('[data-l="4"]'); await page.waitForSelector('.chars [data-c]'); const n = await page.locator('.chars [data-c]').count(); assert.ok(n > 400, 'HSK4 chars ' + n); await shot('41-hsk4-chars');
+  await page.goto(base + '#/grammar'); assert.ok((await page.locator('details.lesson').count()) === 49); assert.equal(await page.locator('details.lesson:has-text("HSK 4")').count(), 20);
+});
+await step('compat: old progress (v1 save from HSK 1-3 time) loads and keeps working', async () => {
+  await page.evaluate(() => { const o = { version: 1, settings: { newPerDay: 10, goal: 20, theme: 'auto', dirs: { rec: true, prod: true, aud: false }, autoplay: true, rate: 0.8, predict: true, interleave: true }, cards: { '1:rec': { id: '1:rec', state: 'review', due: Date.now() - 1000, interval: 3, ease: 2.5, reps: 3, lapses: 0 } }, log: {}, tones: { n: 0, c: 0 }, writing: {}, grammarDone: {}, introduced: { 1: true } }; localStorage.setItem('hanyu-lernen.v1', JSON.stringify(o)); });
+  await page.goto(base); await page.reload(); await page.waitForSelector('.ring');
+  const ok = await page.evaluate(() => { const s = window.__hanyu.store.get(); return s.introduced[1] === true && !!s.cards['1:rec'] && s.listen.n === 0; }); assert.ok(ok);
+  await page.goto(base + '#/learn'); await page.waitForSelector('#lc');
+});
+await step('listen: pick the character (audio spoken, option correct)', async () => {
+  await page.goto(base + '#/hoeren'); await page.waitForSelector('#go'); await page.click('[data-l="4"]'); await shot('42-hoeren-start'); await page.click('#go'); await page.waitForSelector('#opts button'); await page.waitForTimeout(400);
+  const sp = await said(); assert.ok(sp.length >= 1, 'spoken'); const w = sp[sp.length - 1];
+  assert.equal(await page.locator('#opts button').count(), 4); assert.ok(await page.locator('#opts button', { hasText: w }).count() >= 1);
+  await shot('43-hoeren-pick'); await page.locator('#opts button', { hasText: new RegExp('^' + w + '$') }).click(); await page.waitForSelector('#nxt:not([hidden])'); assert.match(await page.textContent('#fb'), /Richtig/); await shot('44-hoeren-pick-right');
+  await page.click('#nxt'); await page.waitForSelector('#opts button'); await page.waitForTimeout(450); const wrongWord = await page.evaluate(() => window.__said.at(-1)); const btns = page.locator('#opts button'); for (let i = 0; i < 4; i++) { if ((await btns.nth(i).textContent()) !== wrongWord) { await btns.nth(i).click(); break; } }
+  assert.match(await page.textContent('#fb'), /Nicht ganz/);
+  assert.ok(await page.evaluate(() => window.__hanyu.store.get().listen.n) >= 2);
+});
+await step('listen: type pinyin with tones (digits and marks both accepted, wrong tone rejected)', async () => {
+  await page.goto(base + '#/hoeren'); await page.click('[data-m="pinyin"]'); await page.click('[data-l="4"]'); await page.click('#go'); await page.waitForSelector('#ans'); await page.waitForTimeout(400);
+  const get = () => page.evaluate(() => { const t = window.__said.at(-1); const w = window.__hanyu.VOCAB.find(x => x.h === t); return { t, py: w.s.map(x => x.py).join(' '), num: w.s.map(x => x.py.normalize('NFD').replace(/[\u0300-\u036f]/g, '') + ({ 'ā':1,'á':2,'ǎ':3,'à':4,'ē':1,'é':2,'ě':3,'è':4,'ī':1,'í':2,'ǐ':3,'ì':4,'ō':1,'ó':2,'ǒ':3,'ò':4,'ū':1,'ú':2,'ǔ':3,'ù':4,'ǖ':1,'ǘ':2,'ǚ':3,'ǜ':4 }[[...x.py].find(c => 'āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ'.includes(c))] || '')).join(' ').replace('u\u0308','v') }; });
+  let g = await get(); await page.fill('#ans', g.py); await shot('45-hoeren-pinyin-typed'); await page.click('#chk'); assert.match(await page.textContent('#fb'), /Richtig/, JSON.stringify(g)); await page.click('#nxt'); await page.waitForSelector('#ans:not([disabled])'); await page.waitForTimeout(400);
+  g = await get(); await page.fill('#ans', 'xx9'); await page.click('#chk'); assert.match(await page.textContent('#fb'), /Nicht ganz/); await shot('46-hoeren-pinyin-wrong');
+});
+await step('listen: tone comparison same/different and tone sequence', async () => {
+  await page.goto(base + '#/hoeren'); await page.click('[data-m="tone"]'); await page.click('#go'); await page.waitForSelector('#opts button'); await page.waitForTimeout(900);
+  const sp = await said(); assert.ok(sp.length >= 2, 'two syllables spoken ' + sp.length); await shot('47-hoeren-tone-pair'); await page.click('#opts button >> nth=0'); await page.waitForSelector('#nxt:not([hidden])'); assert.match(await page.textContent('#fb'), /Richtig|Nicht ganz/);
+  await page.goto(base + '#/hoeren'); await page.click('[data-m="seq"]'); await page.click('[data-l="4"]'); await page.click('#go'); await page.waitForSelector('#opts button'); await page.waitForTimeout(300);
+  const right = await page.evaluate(() => { const t = window.__said.at(-1); const w = window.__hanyu.VOCAB.find(x => x.h === t); return w.s.map(x => x.tone).join('').split('').join('–'); });
+  await page.locator('#opts button', { hasText: right }).first().click(); assert.match(await page.textContent('#fb'), /Richtig/); await shot('48-hoeren-tonfolge');
+});
+await step('listen: dictation of a short sentence, perfect and partial scoring, speed slider', async () => {
+  await page.goto(base + '#/hoeren'); await page.click('[data-m="diktat"]'); await page.click('[data-l="4"]'); await page.evaluate(() => { const r = document.querySelector('#spd'); r.value = '0.5'; r.dispatchEvent(new Event('input', { bubbles: true })); });
+  assert.equal(await page.evaluate(() => window.__hanyu.store.get().settings.rate), 0.5); await page.click('#go'); await page.waitForSelector('#ans'); await page.waitForTimeout(400);
+  let t = (await said()).at(-1); assert.ok(t.length >= 4); await page.fill('#ans', t); await shot('49-hoeren-diktat'); await page.click('#chk'); assert.match(await page.textContent('#fb'), /Richtig/); await shot('50-hoeren-diktat-right'); await page.click('#nxt'); await page.waitForSelector('#ans:not([disabled])'); await page.waitForTimeout(300);
+  t = (await said()).at(-1); await page.fill('#ans', [...t].slice(0, 3).join('')); await page.click('#chk'); assert.match(await page.textContent('#fb'), /Nicht ganz/); assert.match(await page.textContent('#fb'), /von \d+ Zeichen/); await shot('51-hoeren-diktat-partial');
+});
+await step('listen: text fallback without a Chinese voice (no audio, text shown)', async () => {
+  const p2 = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, locale: 'de-DE' }); await p2.addInitScript(() => { Object.defineProperty(window, 'speechSynthesis', { value: { getVoices: () => [], speak() { window.__spoke = true; }, cancel() {}, onvoiceschanged: null } }); });
+  await p2.goto(base + '#/hoeren'); await p2.waitForSelector('#fbnote'); assert.match(await p2.textContent('#fbnote'), /Textmodus/); await p2.click('[data-m="pinyin"]'); await p2.click('#go'); await p2.waitForSelector('#txt'); assert.ok((await p2.textContent('#txt')).length >= 1);
+  assert.equal(await p2.evaluate(() => !!window.__spoke), false); await p2.screenshot({ path: `${OUT}/52-hoeren-textmodus.png` }); await p2.click('[data-m="diktat"]'); await p2.click('#go'); await p2.waitForSelector('#txt'); assert.match(await p2.textContent('#txt'), /Textmodus/); await p2.close();
+});
 // desktop
 const d = await b.newPage({ viewport: { width: 1280, height: 800 }, colorScheme: 'light' }); await d.goto(base); await d.waitForSelector('.ring'); await d.screenshot({ path: `${OUT}/23-desktop-home.png` });
 await d.goto(base + '#/learn'); await d.waitForSelector('#lc'); await d.screenshot({ path: `${OUT}/24-desktop-learn.png` });

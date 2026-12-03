@@ -29,3 +29,30 @@ test('pickDrills prefers unsolved and respects level', () => {
   assert.equal(out.length, 2); assert.ok(out.every(x => x.lvl === 1)); assert.ok(!out.some(x => x.id === 1));
 });
 test('strokeCountOptions contains the answer, 4 unique options, positive', () => { for (const n of [1, 2, 5, 12, 20]) { const o = L.strokeCountOptions(n, seeded(n)); assert.ok(o.includes(n)); assert.equal(new Set(o).size, o.length); assert.equal(o.length, 4); assert.ok(o.every(x => x >= 1)); } });
+
+import { parsePinyin, checkPinyin, scoreDictation, dictationPool, pickDistractors, tonePattern } from '../site/js/logic.js';
+import { VOCAB } from '../site/data/vocab.js'; import { DRILLS } from '../site/data/drills.js';
+
+const W = (py) => ({ s: py });
+test('listening: checkPinyin accepts digits, tone marks, with/without spaces, ü/v/u:', () => {
+  const nh = W([{ py: 'nǐ', tone: 3 }, { py: 'hǎo', tone: 3 }]);
+  for (const ok of ['ni3 hao3', 'nǐ hǎo', 'nǐhǎo', 'ni3hao3', 'NI3 HAO3']) assert.equal(checkPinyin(nh, ok).ok, true, ok);
+  for (const bad of ['ni hao', 'ni2 hao3', 'ni3 hao', 'li3 hao3']) assert.equal(checkPinyin(nh, bad).ok, false, bad);
+  assert.equal(checkPinyin(nh, 'ni2 hao3').baseOk, true);
+  const lv = W([{ py: 'lǜ', tone: 4 }]); for (const ok of ['lv4', 'lü4', 'lu:4', 'lǜ']) assert.equal(checkPinyin(lv, ok).ok, true, ok);
+  const mm = W([{ py: 'mā', tone: 1 }, { py: 'ma', tone: 5 }]); for (const ok of ['māma', 'ma1ma', 'ma1 ma5', 'ma1ma0']) assert.equal(checkPinyin(mm, ok).ok, true, ok);
+  assert.deepEqual(parsePinyin('Nǚ'), { letters: 'nv', tones: [3] });
+});
+test('listening: every HSK 4 word can be answered correctly with its own pinyin (numeric form)', () => {
+  for (const w of VOCAB) { const typed = w.s.map(x => { const p = parsePinyin(x.py); return p.letters + (x.tone === 5 ? '' : x.tone); }).join(' '); assert.equal(checkPinyin(w, typed).ok, true, w.h + ' ' + typed); assert.equal(checkPinyin(w, w.s.map(x => x.py).join(' ')).ok, true, w.h); }
+});
+test('listening: dictation scoring is tolerant of punctuation and aligns missing characters', () => {
+  assert.equal(scoreDictation('我喜欢你。', '我喜欢你').perfect, true);
+  const r = scoreDictation('我喜欢你。', '我喜你'); assert.equal(r.right, 3); assert.deepEqual(r.hit, [true, true, false, true]);
+  assert.equal(scoreDictation('他很忙', '他很忙吗').perfect, false);
+});
+test('listening: dictation pool has short sentences for HSK 4; distractors are distinct and similar-sounding first', () => {
+  const pool = dictationPool(VOCAB, DRILLS, 4); assert.ok(pool.length >= 300, 'pool ' + pool.length); for (const s of pool) assert.ok([...s.zh].length <= 16 && s.py.length === [...s.zh].length, s.zh);
+  const t = VOCAB.find(w => w.h === '意见'); const d = pickDistractors(VOCAB.filter(w => w.lvl === 4), t, 3); assert.equal(d.length, 3); assert.equal(new Set(d.map(x => x.h)).size, 3); assert.ok(!d.some(x => x.h === t.h));
+  assert.equal(tonePattern(t), '44');
+});
