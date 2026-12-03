@@ -5,7 +5,7 @@ unit-tests:
   stage: test
   image: node:22-alpine
   script:
-    - node --test tests/srs.test.js tests/data.test.js
+    - node --test tests/srs.test.js tests/data.test.js tests/logic.test.js
 
 pages:
   stage: deploy
