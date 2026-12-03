@@ -4,7 +4,7 @@ export const defaults = () => ({
   version: 1,
   settings: { newPerDay: 10, goal: 20, theme: 'auto', dirs: { rec: true, prod: true, aud: false }, autoplay: true, rate: 0.8, predict: true, interleave: true },
   cards: {}, log: {}, tones: { n: 0, c: 0 }, writing: {}, grammarDone: {}, introduced: {},
-  calib: {}, misses: {}, mnemo: {}, drills: { n: 0, c: 0, done: {} }, strokeStats: { chars: 0, mistakes: 0, guessN: 0, guessC: 0 }
+  calib: {}, misses: {}, mnemo: {}, listen: { n: 0, c: 0, modes: {} }, drills: { n: 0, c: 0, done: {} }, strokeStats: { chars: 0, mistakes: 0, guessN: 0, guessC: 0 }
 });
 
 let state = null;
@@ -15,7 +15,7 @@ export function load(storage = globalThis.localStorage) {
 }
 function merge(base, got) {
   const out = { ...base, ...got, settings: { ...base.settings, ...(got.settings || {}) } };
-  for (const k of ['drills', 'strokeStats']) out[k] = { ...base[k], ...(got[k] || {}) };
+  for (const k of ['drills', 'strokeStats', 'listen']) out[k] = { ...base[k], ...(got[k] || {}) };
   for (const k of ['calib', 'misses', 'mnemo']) if (!out[k] || typeof out[k] !== 'object') out[k] = {};
   out.settings.dirs = { ...base.settings.dirs, ...((got.settings || {}).dirs || {}), rec: true };
   return out;

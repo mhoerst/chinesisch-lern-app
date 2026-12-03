@@ -20,3 +20,18 @@ export function speak(text, rate = 0.8) {
   const v = zhVoice(); if (v) u.voice = v;
   synth.speak(u); return true;
 }
+/** Spricht mehrere Texte nacheinander (mit Pause in ms). Ohne Sprachausgabe: false. */
+export function speakSeq(texts, rate = 0.8, gap = 450) {
+  if (!supported()) return false;
+  synth.cancel(); let i = 0;
+  const next = () => {
+    if (i >= texts.length) return;
+    const u = new SpeechSynthesisUtterance(texts[i++]); u.lang = 'zh-CN'; u.rate = rate;
+    const v = zhVoice(); if (v) u.voice = v;
+    u.onend = () => setTimeout(next, gap); u.onerror = () => setTimeout(next, gap);
+    synth.speak(u);
+  };
+  next(); return true;
+}
+/** true, wenn Audio wirklich abspielbar ist (API und chinesische Stimme). */
+export function audioReady() { return supported() && !!zhVoice(); }
