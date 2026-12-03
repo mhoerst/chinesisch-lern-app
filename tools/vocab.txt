@@ -1,0 +1,301 @@
+#1
+爱|ai4|lieben; gern tun|我爱我的家人。|Ich liebe meine Familie.
+八|ba1|acht|我有八本书。|Ich habe acht Bücher.
+爸爸|ba4 ba5|Papa, Vater|我爸爸是医生。|Mein Vater ist Arzt.
+杯子|bei1 zi5|Tasse, Becher, Glas|这个杯子很漂亮。|Diese Tasse ist sehr schön.
+北京|Bei3 jing1|Peking|我想去北京。|Ich möchte nach Peking fahren.
+本|ben3|Zählwort für Bücher|我买了一本书。|Ich habe ein Buch gekauft.
+不客气|bu2 ke4 qi5|Gern geschehen; keine Ursache|谢谢！——不客气。|Danke! – Gern geschehen.
+不|bu4|nicht, nein (Verneinung)|我不喝咖啡。|Ich trinke keinen Kaffee.
+菜|cai4|Gemüse; Gericht|这个菜很好吃。|Dieses Gericht schmeckt sehr gut.
+茶|cha2|Tee|我喜欢喝茶。|Ich trinke gern Tee.
+吃|chi1|essen|你想吃什么？|Was möchtest du essen?
+出租车|chu1 zu1 che1|Taxi|我坐出租车去学校。|Ich fahre mit dem Taxi zur Schule.
+打电话|da3 dian4 hua4|telefonieren, anrufen|我给妈妈打电话。|Ich rufe meine Mutter an.
+大|da4|groß|这个房子很大。|Dieses Haus ist sehr groß.
+的|de5|Partikel für Zugehörigkeit/Attribut|这是我的书。|Das ist mein Buch.
+点|dian3|Uhr (Zeitpunkt); bestellen; Punkt|现在八点。|Es ist jetzt acht Uhr.
+电脑|dian4 nao3|Computer|我的电脑很新。|Mein Computer ist ganz neu.
+电视|dian4 shi4|Fernseher, Fernsehen|他在看电视。|Er schaut fern.
+电影|dian4 ying3|Film, Kino|我们去看电影吧。|Lass uns einen Film anschauen.
+东西|dong1 xi5|Ding, Sache|你买什么东西？|Was kaufst du?
+都|dou1|alle, beide, ganz|我们都是学生。|Wir sind alle Studenten.
+读|du2|lesen; vorlesen|请读这个字。|Bitte lies dieses Zeichen.
+对不起|dui4 bu5 qi3|Entschuldigung, tut mir leid|对不起，我来晚了。|Entschuldigung, ich bin zu spät.
+多|duo1|viel, viele|这里的人很多。|Hier sind sehr viele Leute.
+多少|duo1 shao5|wie viel(e)?|这个多少钱？|Wie viel kostet das?
+儿子|er2 zi5|Sohn|他有一个儿子。|Er hat einen Sohn.
+二|er4|zwei (zum Zählen)|我家有二十个人。|In meiner Familie gibt es zwanzig Leute.
+饭馆|fan4 guan3|Restaurant|这个饭馆很好。|Dieses Restaurant ist sehr gut.
+飞机|fei1 ji1|Flugzeug|我坐飞机去中国。|Ich fliege nach China.
+分钟|fen1 zhong1|Minute|等我五分钟。|Warte fünf Minuten auf mich.
+高兴|gao1 xing4|froh, erfreut|认识你我很高兴。|Ich freue mich, dich kennenzulernen.
+个|ge4|allgemeines Zählwort|我有一个朋友。|Ich habe einen Freund.
+工作|gong1 zuo4|arbeiten; Arbeit, Job|我在银行工作。|Ich arbeite bei einer Bank.
+狗|gou3|Hund|我的狗很小。|Mein Hund ist sehr klein.
+汉语|Han4 yu3|Chinesisch (Sprache)|我在学习汉语。|Ich lerne Chinesisch.
+好|hao3|gut|你好！|Hallo! (wörtl. „Du gut“)
+喝|he1|trinken|你想喝水吗？|Möchtest du Wasser trinken?
+和|he2|und, mit|我和你是朋友。|Du und ich sind Freunde.
+很|hen3|sehr|今天很热。|Heute ist es sehr heiß.
+后面|hou4 mian5|hinten, hinter|学校在商店后面。|Die Schule ist hinter dem Laden.
+回|hui2|zurückkehren, zurückgehen|我六点回家。|Ich komme um sechs Uhr nach Hause.
+会|hui4|können (erlernt); werden|我会说汉语。|Ich kann Chinesisch sprechen.
+几|ji3|wie viele? (kleine Zahl)|你有几个孩子？|Wie viele Kinder hast du?
+家|jia1|Familie; Haus, Zuhause|我家在北京。|Meine Familie wohnt in Peking.
+叫|jiao4|heißen; rufen|我叫马克。|Ich heiße Marc.
+今天|jin1 tian1|heute|今天是星期四。|Heute ist Donnerstag.
+九|jiu3|neun|我有九个苹果。|Ich habe neun Äpfel.
+开|kai1|öffnen; fahren; einschalten|请开门。|Bitte öffne die Tür.
+看|kan4|sehen, schauen, lesen|我在看书。|Ich lese gerade ein Buch.
+看见|kan4 jian4|erblicken, sehen|我看见他了。|Ich habe ihn gesehen.
+块|kuai4|Yuan (umgangssprachlich); Stück|这个五块钱。|Das kostet fünf Yuan.
+来|lai2|kommen|你什么时候来？|Wann kommst du?
+老师|lao3 shi1|Lehrer(in)|王老师是我的汉语老师。|Frau Wang ist meine Chinesischlehrerin.
+了|le5|Partikel für Vollendung/neue Situation|我吃了饭。|Ich habe gegessen.
+冷|leng3|kalt|今天很冷。|Heute ist es sehr kalt.
+里|li3|in, innen|书在桌子里。|Das Buch ist im Tisch.
+六|liu4|sechs|现在六点。|Es ist jetzt sechs Uhr.
+妈妈|ma1 ma5|Mama, Mutter|我妈妈在家。|Meine Mutter ist zu Hause.
+吗|ma5|Fragepartikel (Ja/Nein-Frage)|你是学生吗？|Bist du Student?
+买|mai3|kaufen|我想买苹果。|Ich möchte Äpfel kaufen.
+没关系|mei2 guan1 xi5|Macht nichts; kein Problem|对不起！——没关系。|Entschuldigung! – Macht nichts.
+没有|mei2 you3|nicht haben; es gibt nicht|我没有钱。|Ich habe kein Geld.
+米饭|mi3 fan4|gekochter Reis|我要一碗米饭。|Ich möchte eine Schüssel Reis.
+名字|ming2 zi5|Name|你的名字是什么？|Wie heißt du? (Was ist dein Name?)
+明天|ming2 tian1|morgen|明天见！|Bis morgen!
+哪|na3|welche(r/s)?|你是哪国人？|Aus welchem Land kommst du?
+哪儿|na3 r5|wo? wohin?|你去哪儿？|Wohin gehst du?
+那|na4|jene(r/s); das (dort)|那是什么？|Was ist das (dort)?
+呢|ne5|Partikel: „und du?“; Verlaufsform|我很好，你呢？|Mir geht es gut, und dir?
+能|neng2|können (Fähigkeit/Möglichkeit)|你能来吗？|Kannst du kommen?
+你|ni3|du|你好吗？|Wie geht es dir?
+年|nian2|Jahr|今年是二零二六年。|Dieses Jahr ist 2026.
+女儿|nv3 er2|Tochter|她有一个女儿。|Sie hat eine Tochter.
+朋友|peng2 you5|Freund(in)|他是我的朋友。|Er ist mein Freund.
+漂亮|piao4 liang5|schön, hübsch|她很漂亮。|Sie ist sehr hübsch.
+苹果|ping2 guo3|Apfel|我喜欢吃苹果。|Ich esse gern Äpfel.
+七|qi1|sieben|一星期有七天。|Eine Woche hat sieben Tage.
+前面|qian2 mian5|vorn, vor|商店在学校前面。|Der Laden ist vor der Schule.
+钱|qian2|Geld|我没有钱。|Ich habe kein Geld.
+请|qing3|bitte; einladen|请坐。|Bitte setzen Sie sich.
+去|qu4|gehen, hingehen|我去学校。|Ich gehe zur Schule.
+热|re4|heiß, warm|今天天气很热。|Heute ist das Wetter sehr heiß.
+人|ren2|Mensch, Person|那个人是谁？|Wer ist diese Person?
+认识|ren4 shi5|kennen, kennenlernen|我不认识他。|Ich kenne ihn nicht.
+三|san1|drei|我有三个朋友。|Ich habe drei Freunde.
+商店|shang1 dian4|Geschäft, Laden|商店在那儿。|Der Laden ist dort.
+上|shang4|oben, auf; hinaufgehen|书在桌子上。|Das Buch liegt auf dem Tisch.
+上午|shang4 wu3|Vormittag|我上午去学校。|Vormittags gehe ich zur Schule.
+少|shao3|wenig|我的钱很少。|Ich habe wenig Geld.
+谁|shei2|wer?|他是谁？|Wer ist er?
+什么|shen2 me5|was?|你喝什么？|Was trinkst du?
+十|shi2|zehn|我有十块钱。|Ich habe zehn Yuan.
+时候|shi2 hou5|Zeitpunkt, Zeit|你什么时候来？|Wann kommst du?
+是|shi4|sein (Kopula); ja, richtig|我是德国人。|Ich bin Deutscher.
+书|shu1|Buch|这本书很好。|Dieses Buch ist sehr gut.
+水|shui3|Wasser|我想喝水。|Ich möchte Wasser trinken.
+水果|shui3 guo3|Obst|我喜欢吃水果。|Ich esse gern Obst.
+睡觉|shui4 jiao4|schlafen|我十点睡觉。|Ich gehe um zehn Uhr schlafen.
+说|shuo1|sprechen, sagen|他说汉语。|Er spricht Chinesisch.
+四|si4|vier|我有四个朋友。|Ich habe vier Freunde.
+岁|sui4|Jahre (Alter)|我儿子三岁。|Mein Sohn ist drei Jahre alt.
+他|ta1|er|他是我的老师。|Er ist mein Lehrer.
+她|ta1|sie (weiblich)|她是我的朋友。|Sie ist meine Freundin.
+太|tai4|zu, allzu, so|太贵了！|Das ist zu teuer!
+天气|tian1 qi4|Wetter|今天天气很好。|Heute ist das Wetter schön.
+听|ting1|hören, zuhören|我喜欢听音乐。|Ich höre gern Musik.
+同学|tong2 xue2|Mitschüler(in), Kommilitone|他是我的同学。|Er ist mein Mitschüler.
+喂|wei4|Hallo (am Telefon)|喂，你好！|Hallo? (am Telefon)
+我|wo3|ich|我是马克。|Ich bin Marc.
+我们|wo3 men5|wir|我们是朋友。|Wir sind Freunde.
+五|wu3|fünf|我有五个苹果。|Ich habe fünf Äpfel.
+喜欢|xi3 huan5|mögen, gern haben|我喜欢中国菜。|Ich mag chinesisches Essen.
+下|xia4|unten, unter; hinuntergehen|书在桌子下。|Das Buch ist unter dem Tisch.
+下午|xia4 wu3|Nachmittag|下午我在家。|Nachmittags bin ich zu Hause.
+下雨|xia4 yu3|regnen|今天下雨。|Heute regnet es.
+先生|xian1 sheng5|Herr; Ehemann|王先生是老师。|Herr Wang ist Lehrer.
+现在|xian4 zai4|jetzt|现在几点？|Wie spät ist es jetzt?
+想|xiang3|wollen, möchten; denken; vermissen|我想喝茶。|Ich möchte Tee trinken.
+小|xiao3|klein|我的狗很小。|Mein Hund ist sehr klein.
+小姐|xiao3 jie5|Fräulein; Frau (höfliche Anrede)|李小姐是我的同学。|Frau Li ist meine Mitschülerin.
+些|xie1|einige, ein paar|我买了一些水果。|Ich habe etwas Obst gekauft.
+写|xie3|schreiben|请写你的名字。|Bitte schreibe deinen Namen.
+谢谢|xie4 xie5|danke|谢谢你！|Danke dir!
+星期|xing1 qi1|Woche; Wochentag|今天星期几？|Welcher Wochentag ist heute?
+学生|xue2 sheng5|Schüler(in), Student(in)|我是学生。|Ich bin Student.
+学习|xue2 xi2|lernen, studieren|我在学习汉语。|Ich lerne Chinesisch.
+学校|xue2 xiao4|Schule|我的学校很大。|Meine Schule ist groß.
+一|yi1|eins|我有一个哥哥。|Ich habe einen älteren Bruder.
+一点儿|yi4 dian3 r5|ein bisschen|我会说一点儿汉语。|Ich kann ein bisschen Chinesisch.
+衣服|yi1 fu5|Kleidung|这件衣服很漂亮。|Dieses Kleidungsstück ist sehr schön.
+医生|yi1 sheng1|Arzt, Ärztin|她是医生。|Sie ist Ärztin.
+医院|yi1 yuan4|Krankenhaus|他在医院工作。|Er arbeitet im Krankenhaus.
+椅子|yi3 zi5|Stuhl|椅子在桌子下面。|Der Stuhl steht unter dem Tisch.
+有|you3|haben; es gibt|我有一本书。|Ich habe ein Buch.
+月|yue4|Monat; Mond|现在是十二月。|Jetzt ist Dezember.
+在|zai4|sein/sich befinden (in); an, in|他在家。|Er ist zu Hause.
+再见|zai4 jian4|Auf Wiedersehen|老师，再见！|Auf Wiedersehen, Lehrer!
+怎么|zen3 me5|wie?|这个字怎么读？|Wie liest man dieses Zeichen?
+怎么样|zen3 me5 yang4|wie ist es? wie sieht es aus?|今天天气怎么样？|Wie ist das Wetter heute?
+这|zhe4|diese(r/s); das (hier)|这是我的书。|Das ist mein Buch.
+中国|Zhong1 guo2|China|我想去中国。|Ich möchte nach China fahren.
+中午|zhong1 wu3|Mittag|中午我吃米饭。|Mittags esse ich Reis.
+住|zhu4|wohnen|我住在北京。|Ich wohne in Peking.
+桌子|zhuo1 zi5|Tisch|桌子上有一本书。|Auf dem Tisch liegt ein Buch.
+字|zi4|Schriftzeichen, Zeichen|这个字怎么读？|Wie liest man dieses Zeichen?
+昨天|zuo2 tian1|gestern|昨天我在家。|Gestern war ich zu Hause.
+坐|zuo4|sitzen; fahren (mit)|请坐。|Bitte setzen Sie sich.
+做|zuo4|machen, tun|你做什么工作？|Was machst du beruflich?
+#2
+吧|ba5|Partikel für Vorschlag/Vermutung|我们走吧。|Lass uns gehen.
+白|bai2|weiß|她有一件白衣服。|Sie hat ein weißes Kleid.
+百|bai3|hundert|这本书一百块。|Dieses Buch kostet hundert Yuan.
+帮助|bang1 zhu4|helfen; Hilfe|谢谢你的帮助。|Danke für deine Hilfe.
+报纸|bao4 zhi3|Zeitung|他在看报纸。|Er liest Zeitung.
+比|bi3|im Vergleich zu; vergleichen|我比他高。|Ich bin größer als er.
+别|bie2|nicht (Verbot); andere|别说话！|Sprich nicht!
+宾馆|bin1 guan3|Hotel, Gästehaus|我住在宾馆。|Ich wohne im Hotel.
+长|chang2|lang|这条路很长。|Diese Straße ist sehr lang.
+唱歌|chang4 ge1|singen|她喜欢唱歌。|Sie singt gern.
+出|chu1|hinausgehen; herauskommen|他出去了。|Er ist hinausgegangen.
+穿|chuan1|anziehen, tragen (Kleidung)|她穿白衣服。|Sie trägt weiße Kleidung.
+次|ci4|Mal (Zählwort für Ereignisse)|我去过一次中国。|Ich war einmal in China.
+从|cong2|von, aus (zeitlich/örtlich)|我从八点工作。|Ich arbeite ab acht Uhr.
+错|cuo4|falsch, Fehler|我写错了。|Ich habe es falsch geschrieben.
+打篮球|da3 lan2 qiu2|Basketball spielen|他喜欢打篮球。|Er spielt gern Basketball.
+大家|da4 jia1|alle, jedermann|大家好！|Hallo zusammen!
+到|dao4|ankommen; bis; erreichen|我八点到学校。|Ich komme um acht Uhr in der Schule an.
+得|de5|Partikel für Komplement (Grad)|他说得很好。|Er spricht sehr gut.
+等|deng3|warten|请等一下。|Bitte warten Sie einen Moment.
+弟弟|di4 di5|jüngerer Bruder|我弟弟六岁。|Mein jüngerer Bruder ist sechs.
+第一|di4 yi1|erste(r)|这是我第一次来。|Ich bin zum ersten Mal hier.
+懂|dong3|verstehen|我听不懂。|Ich verstehe (beim Hören) nicht.
+对|dui4|richtig; zu, gegenüber|你说得对。|Du hast recht.
+房间|fang2 jian1|Zimmer|我的房间很大。|Mein Zimmer ist groß.
+非常|fei1 chang2|außerordentlich, sehr|今天非常冷。|Heute ist es außerordentlich kalt.
+服务员|fu2 wu4 yuan2|Kellner(in), Bedienung|服务员，我要茶。|Bedienung, ich möchte Tee.
+高|gao1|hoch, groß (Körpergröße)|他很高。|Er ist sehr groß.
+告诉|gao4 su5|mitteilen, sagen|请告诉我你的名字。|Bitte sag mir deinen Namen.
+哥哥|ge1 ge5|älterer Bruder|我哥哥是医生。|Mein älterer Bruder ist Arzt.
+给|gei3|geben; für, an|请给我一杯水。|Bitte gib mir ein Glas Wasser.
+公共汽车|gong1 gong4 qi4 che1|Bus|我坐公共汽车去学校。|Ich fahre mit dem Bus zur Schule.
+公司|gong1 si1|Firma, Unternehmen|我在一家大公司工作。|Ich arbeite in einer großen Firma.
+贵|gui4|teuer; (höflich) Ihr|这个太贵了。|Das ist zu teuer.
+过|guo4|(Erfahrung) schon einmal; vorbeigehen|我去过中国。|Ich war schon einmal in China.
+还|hai2|noch, immer noch; außerdem|他还在家。|Er ist noch zu Hause.
+孩子|hai2 zi5|Kind|这个孩子很小。|Dieses Kind ist sehr klein.
+好吃|hao3 chi1|lecker|这个菜很好吃。|Dieses Gericht ist sehr lecker.
+黑|hei1|schwarz; dunkel|我的狗是黑的。|Mein Hund ist schwarz.
+红|hong2|rot|她有一件红衣服。|Sie hat ein rotes Kleid.
+火车站|huo3 che1 zhan4|Bahnhof|火车站在哪儿？|Wo ist der Bahnhof?
+机场|ji1 chang3|Flughafen|我去机场。|Ich fahre zum Flughafen.
+鸡蛋|ji1 dan4|(Hühner-)Ei|我早上吃鸡蛋。|Morgens esse ich Eier.
+件|jian4|Zählwort für Kleidung/Angelegenheiten|我买了一件衣服。|Ich habe ein Kleidungsstück gekauft.
+教室|jiao4 shi4|Klassenzimmer|学生在教室里。|Die Schüler sind im Klassenzimmer.
+姐姐|jie3 jie5|ältere Schwester|我姐姐很漂亮。|Meine ältere Schwester ist sehr hübsch.
+介绍|jie4 shao4|vorstellen; Vorstellung|我来介绍一下。|Ich stelle kurz vor.
+进|jin4|eintreten, hineingehen|请进！|Bitte treten Sie ein!
+近|jin4|nah|学校离我家很近。|Die Schule ist nah an meinem Zuhause.
+就|jiu4|schon, gleich; eben|我八点就到了。|Ich war schon um acht da.
+觉得|jue2 de5|meinen, finden, fühlen|我觉得很好。|Ich finde es sehr gut.
+咖啡|ka1 fei1|Kaffee|我早上喝咖啡。|Morgens trinke ich Kaffee.
+开始|kai1 shi3|anfangen, beginnen|现在开始上课。|Jetzt beginnt der Unterricht.
+考试|kao3 shi4|Prüfung; prüfen|明天有考试。|Morgen ist eine Prüfung.
+可能|ke3 neng2|vielleicht, möglich|他可能不来。|Er kommt vielleicht nicht.
+可以|ke3 yi3|dürfen, können (Erlaubnis)|我可以坐这儿吗？|Darf ich hier sitzen?
+课|ke4|Unterricht, Lektion|今天有两节课。|Heute habe ich zwei Unterrichtsstunden.
+快|kuai4|schnell; bald|他走得很快。|Er geht sehr schnell.
+快乐|kuai4 le4|fröhlich, glücklich|生日快乐！|Alles Gute zum Geburtstag!
+累|lei4|müde, erschöpft|我今天很累。|Ich bin heute sehr müde.
+离|li2|entfernt von; getrennt von|学校离家很近。|Die Schule ist nah am Haus.
+两|liang3|zwei (vor Zählwörtern)|我有两个孩子。|Ich habe zwei Kinder.
+零|ling2|null|我的电话是零一二三。|Meine Nummer ist null-eins-zwei-drei.
+路|lu4|Weg, Straße|这条路很长。|Dieser Weg ist sehr lang.
+旅游|lv3 you2|reisen, Tourismus|我喜欢去中国旅游。|Ich reise gern nach China.
+卖|mai4|verkaufen|这个商店卖水果。|Dieser Laden verkauft Obst.
+慢|man4|langsam|请说慢一点儿。|Bitte sprich etwas langsamer.
+忙|mang2|beschäftigt|我今天很忙。|Ich bin heute sehr beschäftigt.
+每|mei3|jede(r/s)|我每天学习汉语。|Ich lerne jeden Tag Chinesisch.
+妹妹|mei4 mei5|jüngere Schwester|我妹妹十岁。|Meine jüngere Schwester ist zehn.
+门|men2|Tür, Tor|请关门。|Bitte schließ die Tür.
+面条|mian4 tiao2|Nudeln|我喜欢吃面条。|Ich esse gern Nudeln.
+男|nan2|männlich, Mann|他是男老师。|Er ist ein Lehrer (männlich).
+您|nin2|Sie (höflich)|您好！|Guten Tag! (höflich)
+牛奶|niu2 nai3|Milch|我早上喝牛奶。|Morgens trinke ich Milch.
+女|nv3|weiblich, Frau|她是女医生。|Sie ist eine Ärztin.
+旁边|pang2 bian1|Seite, neben|学校在商店旁边。|Die Schule ist neben dem Laden.
+跑步|pao3 bu4|joggen, rennen|我早上跑步。|Morgens jogge ich.
+便宜|pian2 yi5|billig, günstig|这个很便宜。|Das ist sehr günstig.
+票|piao4|Ticket, Fahrkarte|我买了两张票。|Ich habe zwei Tickets gekauft.
+妻子|qi1 zi5|Ehefrau|他的妻子是医生。|Seine Frau ist Ärztin.
+起床|qi3 chuang2|aufstehen|我六点起床。|Ich stehe um sechs Uhr auf.
+千|qian1|tausend|这个一千块。|Das kostet tausend Yuan.
+铅笔|qian1 bi3|Bleistift|我有一支铅笔。|Ich habe einen Bleistift.
+晴|qing2|heiter, sonnig|今天是晴天。|Heute ist ein sonniger Tag.
+去年|qu4 nian2|letztes Jahr|去年我去了中国。|Letztes Jahr war ich in China.
+让|rang4|lassen, veranlassen|妈妈让我回家。|Mama lässt mich nach Hause kommen.
+日|ri4|Tag, Datum (schriftlich)|今天是十二月三日。|Heute ist der 3. Dezember.
+上班|shang4 ban1|zur Arbeit gehen, arbeiten|我八点上班。|Ich fange um acht Uhr mit der Arbeit an.
+身体|shen1 ti3|Körper; Gesundheit|你身体好吗？|Geht es dir gesundheitlich gut?
+生病|sheng1 bing4|krank werden|他生病了。|Er ist krank geworden.
+生日|sheng1 ri4|Geburtstag|今天是我的生日。|Heute ist mein Geburtstag.
+时间|shi2 jian1|Zeit|我没有时间。|Ich habe keine Zeit.
+事情|shi4 qing5|Angelegenheit, Sache|我有一件事情。|Ich habe etwas zu erledigen.
+手表|shou3 biao3|Armbanduhr|我的手表很贵。|Meine Armbanduhr ist teuer.
+手机|shou3 ji1|Handy|我的手机在桌子上。|Mein Handy liegt auf dem Tisch.
+说话|shuo1 hua4|sprechen, reden|他说话很慢。|Er spricht sehr langsam.
+送|song4|schenken; bringen; begleiten|我送你一本书。|Ich schenke dir ein Buch.
+虽然|sui1 ran2|obwohl|虽然很累，但是很高兴。|Obwohl ich müde bin, bin ich glücklich.
+但是|dan4 shi4|aber, jedoch|他很忙，但是很高兴。|Er ist beschäftigt, aber froh.
+它|ta1|es (Tier/Sache)|它是我的狗。|Es ist mein Hund.
+踢足球|ti1 zu2 qiu2|Fußball spielen|我喜欢踢足球。|Ich spiele gern Fußball.
+题|ti2|Aufgabe, Frage|这个题很难。|Diese Aufgabe ist schwer.
+跳舞|tiao4 wu3|tanzen|她喜欢跳舞。|Sie tanzt gern.
+外|wai4|außen, außerhalb|他在门外。|Er ist draußen vor der Tür.
+完|wan2|beenden, fertig|我做完了。|Ich bin fertig geworden.
+玩|wan2|spielen, sich vergnügen|孩子们在玩。|Die Kinder spielen.
+晚上|wan3 shang5|Abend|我晚上看电视。|Abends sehe ich fern.
+往|wang3|nach, in Richtung|请往前走。|Gehen Sie bitte geradeaus.
+为什么|wei4 shen2 me5|warum?|你为什么不来？|Warum kommst du nicht?
+问|wen4|fragen|我可以问你吗？|Darf ich dich etwas fragen?
+问题|wen4 ti2|Frage, Problem|你有问题吗？|Hast du eine Frage?
+西瓜|xi1 gua1|Wassermelone|西瓜很好吃。|Wassermelone schmeckt sehr gut.
+希望|xi1 wang4|hoffen, wünschen; Hoffnung|我希望你来。|Ich hoffe, dass du kommst.
+洗|xi3|waschen|我在洗衣服。|Ich wasche gerade Wäsche.
+小时|xiao3 shi2|Stunde|我工作八个小时。|Ich arbeite acht Stunden.
+笑|xiao4|lachen, lächeln|她笑了。|Sie hat gelacht.
+新|xin1|neu|我有一个新手机。|Ich habe ein neues Handy.
+姓|xing4|mit Nachnamen heißen; Nachname|你姓什么？|Wie heißt du mit Nachnamen?
+休息|xiu1 xi5|sich ausruhen, Pause machen|我想休息一下。|Ich möchte kurz ausruhen.
+雪|xue3|Schnee|今天下雪了。|Heute hat es geschneit.
+颜色|yan2 se4|Farbe|你喜欢什么颜色？|Welche Farbe magst du?
+眼睛|yan3 jing5|Auge|她的眼睛很大。|Ihre Augen sind groß.
+羊肉|yang2 rou4|Lammfleisch|我喜欢吃羊肉。|Ich esse gern Lammfleisch.
+药|yao4|Medizin, Medikament|我吃了药。|Ich habe Medizin genommen.
+要|yao4|wollen, brauchen; müssen|我要一杯茶。|Ich möchte eine Tasse Tee.
+也|ye3|auch|我也是学生。|Ich bin auch Student.
+一起|yi4 qi3|zusammen|我们一起去吧。|Lass uns zusammen gehen.
+一下|yi2 xia4|mal kurz (mildert Verben)|请等一下。|Bitte warten Sie kurz.
+已经|yi3 jing1|schon, bereits|他已经走了。|Er ist schon gegangen.
+意思|yi4 si5|Bedeutung, Sinn|这是什么意思？|Was bedeutet das?
+因为|yin1 wei4|weil|因为下雨，所以我不去。|Weil es regnet, gehe ich nicht.
+所以|suo3 yi3|deshalb, also|我很累，所以想睡觉。|Ich bin müde, deshalb will ich schlafen.
+阴|yin1|bewölkt, trüb|今天是阴天。|Heute ist ein bewölkter Tag.
+游泳|you2 yong3|schwimmen|我喜欢游泳。|Ich schwimme gern.
+右边|you4 bian5|rechte Seite, rechts|商店在右边。|Der Laden ist rechts.
+鱼|yu2|Fisch|我不喜欢吃鱼。|Ich esse nicht gern Fisch.
+远|yuan3|weit, fern|学校离我家很远。|Die Schule ist weit von meinem Zuhause.
+运动|yun4 dong4|Sport; Sport treiben|我喜欢运动。|Ich treibe gern Sport.
+再|zai4|wieder, noch einmal|请再说一次。|Bitte sag es noch einmal.
+早上|zao3 shang5|früher Morgen|我早上六点起床。|Ich stehe morgens um sechs auf.
+丈夫|zhang4 fu5|Ehemann|她的丈夫很高。|Ihr Mann ist sehr groß.
+找|zhao3|suchen; (Wechselgeld) herausgeben|我在找我的手机。|Ich suche mein Handy.
+着|zhe5|Partikel für Dauerzustand|门开着。|Die Tür steht offen.
+真|zhen1|wirklich, echt|这个真好吃！|Das schmeckt wirklich gut!
+正在|zheng4 zai4|gerade dabei (Verlaufsform)|他正在看电视。|Er sieht gerade fern.
+知道|zhi1 dao4|wissen|我不知道。|Ich weiß es nicht.
+准备|zhun3 bei4|vorbereiten; planen|我在准备考试。|Ich bereite mich auf die Prüfung vor.
+走|zou3|gehen, laufen; weggehen|我们走吧。|Lass uns gehen.
+最|zui4|am meisten, -ste|我最喜欢茶。|Tee mag ich am liebsten.
+左边|zuo3 bian5|linke Seite, links|学校在左边。|Die Schule ist links.
