@@ -1,22 +1,582 @@
 [
-{"t":"Grundwortstellung: Subjekt – Zeit – Ort – Verb","lvl":1,"rule":"Chinesisch hat keine Konjugation und keine Fälle. Der Satz folgt meist der Reihenfolge Subjekt + Zeitangabe + Ortsangabe + Verb + Objekt. Zeit und Ort stehen also vor dem Verb.","pat":"S + Zeit + Ort + V + O","ex":[["我今天在家学习。","Ich lerne heute zu Hause."],["他明天去北京。","Er fährt morgen nach Peking."],["我们八点在学校吃饭。","Wir essen um acht Uhr in der Schule."]]},
-{"t":"是 – „sein“ zwischen Nomen","lvl":1,"rule":"是 verbindet zwei Nomen (A ist B). Vor Adjektiven steht dagegen kein 是, sondern meist 很. Verneinung: 不是.","pat":"A 是 B / A 不是 B","ex":[["我是学生。","Ich bin Student."],["他不是老师。","Er ist kein Lehrer."],["她很漂亮。","Sie ist hübsch. (kein 是!)"]]},
-{"t":"Fragen mit 吗, 呢 und Fragewörtern","lvl":1,"rule":"Ja/Nein-Fragen entstehen, indem man 吗 an einen Aussagesatz hängt. Fragewörter (什么, 谁, 哪儿 …) stehen an der Stelle der Antwort – der Satz wird nicht umgestellt. 呢 fragt „und du/und …?“.","pat":"Aussage + 吗？ / Fragewort an Antwort-Stelle","ex":[["你是德国人吗？","Bist du Deutscher?"],["你去哪儿？","Wohin gehst du?"],["我很好，你呢？","Mir geht es gut, und dir?"]]},
-{"t":"Verneinung: 不 und 没","lvl":1,"rule":"不 verneint Gewohnheiten, Zukünftiges, Wille und Adjektive („nicht“). 没(有) verneint 有 und Vergangenes/Abgeschlossenes („nicht gehabt/nicht getan“). Wichtig: 没 + Verb ohne 了.","pat":"不 + V/Adj · 没(有) + V","ex":[["我不喝咖啡。","Ich trinke keinen Kaffee."],["我没有钱。","Ich habe kein Geld."],["他昨天没来。","Er ist gestern nicht gekommen."]]},
-{"t":"有 – haben und „es gibt“","lvl":1,"rule":"有 heißt „haben“ und „es gibt“. Bei „es gibt“ steht zuerst der Ort: Ort + 有 + Sache. Verneinung nur mit 没有, nie mit 不有.","pat":"S + 有 + O · Ort + 有 + Sache","ex":[["我有两个孩子。","Ich habe zwei Kinder."],["桌子上有一本书。","Auf dem Tisch liegt ein Buch."],["我家没有狗。","Bei uns gibt es keinen Hund."]]},
-{"t":"Zahlen, Zählwörter und 两","lvl":1,"rule":"Zwischen Zahl und Nomen steht ein Zählwort (个 allgemein, 本 für Bücher, 件 für Kleidung, 杯 für Gläser). Vor Zählwörtern sagt man für „zwei“ meist 两, nicht 二. Bei „dies/das“ gilt dasselbe: 这个, 那本.","pat":"Zahl/这/那 + Zählwort + Nomen","ex":[["我买了三本书。","Ich habe drei Bücher gekauft."],["这个人是谁？","Wer ist diese Person?"],["我有两个哥哥。","Ich habe zwei ältere Brüder."]]},
-{"t":"的 – Zugehörigkeit und Attribute","lvl":1,"rule":"的 verbindet Besitzer und Besitz oder Beschreibung und Nomen. Bei engen Beziehungen (Familie) darf 的 wegfallen: 我妈妈.","pat":"A 的 B (B gehört zu A)","ex":[["这是我的书。","Das ist mein Buch."],["他是我的朋友。","Er ist mein Freund."],["漂亮的衣服","ein schönes Kleidungsstück"]]},
-{"t":"在 – Ort und Verlaufsform","lvl":1,"rule":"在 + Ort bedeutet „in/an/bei“. Mit Verb zeigt 在 (oder 正在) an, dass etwas gerade passiert. Am Satzende kann 呢 stehen.","pat":"S + 在 + Ort + V · S + (正)在 + V (+呢)","ex":[["我在北京工作。","Ich arbeite in Peking."],["他正在看电视。","Er sieht gerade fern."],["你在做什么？","Was machst du gerade?"]]},
-{"t":"Modalverben: 想, 要, 会, 能, 可以","lvl":1,"rule":"想 = möchte/habe vor; 要 = wollen/müssen; 会 = können (gelernt) oder werden; 能 = können (Fähigkeit/Umstände); 可以 = dürfen/möglich. Das Modalverb steht direkt vor dem Verb. Verneinung: 不 vor dem Modalverb (Ausnahme: 不可以 / 不能 für Verbot).","pat":"S + Modalverb + V","ex":[["我想喝茶。","Ich möchte Tee trinken."],["他会说汉语。","Er kann Chinesisch sprechen."],["这儿可以坐吗？","Darf man hier sitzen?"]]},
-{"t":"了 – Vollendung und neue Situation","lvl":1,"rule":"了 nach dem Verb markiert eine abgeschlossene Handlung. Am Satzende zeigt 了 eine veränderte Situation („jetzt ist es so“). Kein 了 bei Gewohnheiten und bei 没.","pat":"V + 了 · Satz + 了","ex":[["我吃了饭。","Ich habe gegessen."],["他走了。","Er ist gegangen."],["现在八点了。","Es ist jetzt schon acht."]]},
-{"t":"Zeitangaben, Datum und Uhrzeit","lvl":1,"rule":"Größere Einheit steht vor der kleineren: Jahr – Monat – Tag – Uhrzeit. 点 = Uhr, 分 = Minute, 半 = halb. Wochentage: 星期一 … 星期六, Sonntag 星期天/星期日.","pat":"年 月 日 星期 点 分","ex":[["今天是十二月三日。","Heute ist der 3. Dezember."],["现在三点半。","Es ist halb vier."],["明天星期五。","Morgen ist Freitag."]]},
-{"t":"Adjektive: 很, 太, 非常, 真","lvl":1,"rule":"Adjektive brauchen als Prädikat ein Gradadverb, meistens 很 (das dann kaum „sehr“ bedeutet). 太 … 了 heißt „zu / so …“, 非常 und 真 verstärken stärker.","pat":"S + 很/非常/真 + Adj · 太 + Adj + 了","ex":[["今天很冷。","Heute ist es kalt."],["这个太贵了！","Das ist zu teuer!"],["她非常高兴。","Sie ist außerordentlich froh."]]},
-{"t":"Die Adverbien 也, 都, 就, 还, 再","lvl":2,"rule":"Adverbien stehen vor dem Verb (und nach dem Subjekt): 也 = auch, 都 = alle, 就 = schon/gleich, 还 = noch/außerdem, 再 = noch einmal (Zukunft). Bei Kombination: 也 vor 都: 我们也都……","pat":"S + 也/都/就/还 + V","ex":[["我也是学生。","Ich bin auch Student."],["我们都去。","Wir gehen alle."],["请再说一次。","Bitte sag es noch einmal."]]},
-{"t":"比 – Vergleich","lvl":2,"rule":"A 比 B + Adjektiv: A ist mehr … als B. Mit Unterschied: Adj + 一点儿 / 多了. Verneinung: A 没有 B + Adj (nicht so … wie).","pat":"A 比 B + Adj (+ 一点儿)","ex":[["我比他高。","Ich bin größer als er."],["今天比昨天冷。","Heute ist es kälter als gestern."],["他没有我忙。","Er ist nicht so beschäftigt wie ich."]]},
-{"t":"过 – schon einmal erlebt","lvl":2,"rule":"Verb + 过 drückt Lebenserfahrung aus („schon mal getan“). Verneinung: 没 + V + 过.","pat":"V + 过 · 没 + V + 过","ex":[["我去过中国。","Ich war schon einmal in China."],["你吃过羊肉吗？","Hast du schon mal Lammfleisch gegessen?"],["我没看过这个电影。","Ich habe diesen Film noch nie gesehen."]]},
-{"t":"得 – Komplement des Grades","lvl":2,"rule":"Wie gut / wie schnell etwas getan wird, steht nach 得. Bei einem Objekt wird das Verb wiederholt: 说汉语说得很好.","pat":"V + 得 + (很) Adj","ex":[["他说得很好。","Er spricht sehr gut."],["她跑得很快。","Sie läuft sehr schnell."],["你写得对。","Du hast es richtig geschrieben."]]},
-{"t":"因为 … 所以 …, 虽然 … 但是 …","lvl":2,"rule":"Im Chinesischen stehen beide Teile: 因为 (weil) … 所以 (deshalb) …; 虽然 (obwohl) … 但是 (aber) …. Anders als im Deutschen steht nicht „obwohl … trotzdem“ nur einmal, sondern beide Marker.","pat":"因为 A，所以 B · 虽然 A，但是 B","ex":[["因为下雨，所以我不去。","Weil es regnet, gehe ich nicht."],["虽然很累，但是很高兴。","Obwohl ich müde bin, bin ich froh."],["因为我生病了，所以没上班。","Weil ich krank war, habe ich nicht gearbeitet."]]},
-{"t":"从 … 到 …, 离, 往","lvl":2,"rule":"从 A 到 B = von A bis B (Ort/Zeit). A 离 B + Adj = A ist von B … entfernt. 往 + Richtung + V = in Richtung gehen.","pat":"从 A 到 B · A 离 B 很近/远 · 往 + Richtung","ex":[["我从八点到五点工作。","Ich arbeite von acht bis fünf."],["学校离我家很近。","Die Schule ist nah an meinem Zuhause."],["请往前走。","Bitte gehen Sie geradeaus."]]},
-{"t":"一下, 一点儿 und 吧","lvl":2,"rule":"Verb + 一下 macht eine Handlung „mal kurz / mal eben“. 一点儿 heißt „ein bisschen“ und steht vor Nomen oder nach Adjektiven. 吧 am Satzende macht Vorschläge oder Vermutungen.","pat":"V + 一下 · Adj + 一点儿 · Satz + 吧","ex":[["请等一下。","Bitte warten Sie kurz."],["请说慢一点儿。","Bitte sprechen Sie etwas langsamer."],["我们走吧。","Lass uns gehen."]]},
-{"t":"让, 给 und 告诉","lvl":2,"rule":"让 + Person + V = jemanden etwas tun lassen. 给 + Person + V/Objekt = für/an jemanden. 告诉 + Person + Inhalt = jemandem etwas sagen.","pat":"让/给/告诉 + Person + …","ex":[["妈妈让我回家。","Mama lässt mich nach Hause kommen."],["请给我一杯水。","Bitte gib mir ein Glas Wasser."],["请告诉我你的名字。","Bitte sag mir deinen Namen."]]}
+{
+"t": "Grundwortstellung: Subjekt – Zeit – Ort – Verb",
+"lvl": 1,
+"rule": "Chinesisch hat keine Konjugation und keine Fälle. Der Satz folgt meist der Reihenfolge Subjekt + Zeitangabe + Ortsangabe + Verb + Objekt. Zeit und Ort stehen also vor dem Verb.",
+"pat": "S + Zeit + Ort + V + O",
+"ex": [
+[
+"我今天在家学习。",
+"Ich lerne heute zu Hause."
+],
+[
+"他明天去北京。",
+"Er fährt morgen nach Peking."
+],
+[
+"我们八点在学校吃饭。",
+"Wir essen um acht Uhr in der Schule."
+]
+]
+},
+{
+"t": "是 – „sein“ zwischen Nomen",
+"lvl": 1,
+"rule": "是 verbindet zwei Nomen (A ist B). Vor Adjektiven steht dagegen kein 是, sondern meist 很. Verneinung: 不是.",
+"pat": "A 是 B / A 不是 B",
+"ex": [
+[
+"我是学生。",
+"Ich bin Student."
+],
+[
+"他不是老师。",
+"Er ist kein Lehrer."
+],
+[
+"她很漂亮。",
+"Sie ist hübsch. (kein 是!)"
+]
+]
+},
+{
+"t": "Fragen mit 吗, 呢 und Fragewörtern",
+"lvl": 1,
+"rule": "Ja/Nein-Fragen entstehen, indem man 吗 an einen Aussagesatz hängt. Fragewörter (什么, 谁, 哪儿 …) stehen an der Stelle der Antwort – der Satz wird nicht umgestellt. 呢 fragt „und du/und …?“.",
+"pat": "Aussage + 吗？ / Fragewort an Antwort-Stelle",
+"ex": [
+[
+"你是德国人吗？",
+"Bist du Deutscher?"
+],
+[
+"你去哪儿？",
+"Wohin gehst du?"
+],
+[
+"我很好，你呢？",
+"Mir geht es gut, und dir?"
+]
+]
+},
+{
+"t": "Verneinung: 不 und 没",
+"lvl": 1,
+"rule": "不 verneint Gewohnheiten, Zukünftiges, Wille und Adjektive („nicht“). 没(有) verneint 有 und Vergangenes/Abgeschlossenes („nicht gehabt/nicht getan“). Wichtig: 没 + Verb ohne 了.",
+"pat": "不 + V/Adj · 没(有) + V",
+"ex": [
+[
+"我不喝咖啡。",
+"Ich trinke keinen Kaffee."
+],
+[
+"我没有钱。",
+"Ich habe kein Geld."
+],
+[
+"他昨天没来。",
+"Er ist gestern nicht gekommen."
+]
+]
+},
+{
+"t": "有 – haben und „es gibt“",
+"lvl": 1,
+"rule": "有 heißt „haben“ und „es gibt“. Bei „es gibt“ steht zuerst der Ort: Ort + 有 + Sache. Verneinung nur mit 没有, nie mit 不有.",
+"pat": "S + 有 + O · Ort + 有 + Sache",
+"ex": [
+[
+"我有两个孩子。",
+"Ich habe zwei Kinder."
+],
+[
+"桌子上有一本书。",
+"Auf dem Tisch liegt ein Buch."
+],
+[
+"我家没有狗。",
+"Bei uns gibt es keinen Hund."
+]
+]
+},
+{
+"t": "Zahlen, Zählwörter und 两",
+"lvl": 1,
+"rule": "Zwischen Zahl und Nomen steht ein Zählwort (个 allgemein, 本 für Bücher, 件 für Kleidung, 杯 für Gläser). Vor Zählwörtern sagt man für „zwei“ meist 两, nicht 二. Bei „dies/das“ gilt dasselbe: 这个, 那本.",
+"pat": "Zahl/这/那 + Zählwort + Nomen",
+"ex": [
+[
+"我买了三本书。",
+"Ich habe drei Bücher gekauft."
+],
+[
+"这个人是谁？",
+"Wer ist diese Person?"
+],
+[
+"我有两个哥哥。",
+"Ich habe zwei ältere Brüder."
+]
+]
+},
+{
+"t": "的 – Zugehörigkeit und Attribute",
+"lvl": 1,
+"rule": "的 verbindet Besitzer und Besitz oder Beschreibung und Nomen. Bei engen Beziehungen (Familie) darf 的 wegfallen: 我妈妈.",
+"pat": "A 的 B (B gehört zu A)",
+"ex": [
+[
+"这是我的书。",
+"Das ist mein Buch."
+],
+[
+"他是我的朋友。",
+"Er ist mein Freund."
+],
+[
+"漂亮的衣服",
+"ein schönes Kleidungsstück"
+]
+]
+},
+{
+"t": "在 – Ort und Verlaufsform",
+"lvl": 1,
+"rule": "在 + Ort bedeutet „in/an/bei“. Mit Verb zeigt 在 (oder 正在) an, dass etwas gerade passiert. Am Satzende kann 呢 stehen.",
+"pat": "S + 在 + Ort + V · S + (正)在 + V (+呢)",
+"ex": [
+[
+"我在北京工作。",
+"Ich arbeite in Peking."
+],
+[
+"他正在看电视。",
+"Er sieht gerade fern."
+],
+[
+"你在做什么？",
+"Was machst du gerade?"
+]
+]
+},
+{
+"t": "Modalverben: 想, 要, 会, 能, 可以",
+"lvl": 1,
+"rule": "想 = möchte/habe vor; 要 = wollen/müssen; 会 = können (gelernt) oder werden; 能 = können (Fähigkeit/Umstände); 可以 = dürfen/möglich. Das Modalverb steht direkt vor dem Verb. Verneinung: 不 vor dem Modalverb (Ausnahme: 不可以 / 不能 für Verbot).",
+"pat": "S + Modalverb + V",
+"ex": [
+[
+"我想喝茶。",
+"Ich möchte Tee trinken."
+],
+[
+"他会说汉语。",
+"Er kann Chinesisch sprechen."
+],
+[
+"这儿可以坐吗？",
+"Darf man hier sitzen?"
+]
+]
+},
+{
+"t": "了 – Vollendung und neue Situation",
+"lvl": 1,
+"rule": "了 nach dem Verb markiert eine abgeschlossene Handlung. Am Satzende zeigt 了 eine veränderte Situation („jetzt ist es so“). Kein 了 bei Gewohnheiten und bei 没.",
+"pat": "V + 了 · Satz + 了",
+"ex": [
+[
+"我吃了饭。",
+"Ich habe gegessen."
+],
+[
+"他走了。",
+"Er ist gegangen."
+],
+[
+"现在八点了。",
+"Es ist jetzt schon acht."
+]
+]
+},
+{
+"t": "Zeitangaben, Datum und Uhrzeit",
+"lvl": 1,
+"rule": "Größere Einheit steht vor der kleineren: Jahr – Monat – Tag – Uhrzeit. 点 = Uhr, 分 = Minute, 半 = halb. Wochentage: 星期一 … 星期六, Sonntag 星期天/星期日.",
+"pat": "年 月 日 星期 点 分",
+"ex": [
+[
+"今天是十二月三日。",
+"Heute ist der 3. Dezember."
+],
+[
+"现在三点半。",
+"Es ist halb vier."
+],
+[
+"明天星期五。",
+"Morgen ist Freitag."
+]
+]
+},
+{
+"t": "Adjektive: 很, 太, 非常, 真",
+"lvl": 1,
+"rule": "Adjektive brauchen als Prädikat ein Gradadverb, meistens 很 (das dann kaum „sehr“ bedeutet). 太 … 了 heißt „zu / so …“, 非常 und 真 verstärken stärker.",
+"pat": "S + 很/非常/真 + Adj · 太 + Adj + 了",
+"ex": [
+[
+"今天很冷。",
+"Heute ist es kalt."
+],
+[
+"这个太贵了！",
+"Das ist zu teuer!"
+],
+[
+"她非常高兴。",
+"Sie ist außerordentlich froh."
+]
+]
+},
+{
+"t": "Die Adverbien 也, 都, 就, 还, 再",
+"lvl": 2,
+"rule": "Adverbien stehen vor dem Verb (und nach dem Subjekt): 也 = auch, 都 = alle, 就 = schon/gleich, 还 = noch/außerdem, 再 = noch einmal (Zukunft). Bei Kombination: 也 vor 都: 我们也都……",
+"pat": "S + 也/都/就/还 + V",
+"ex": [
+[
+"我也是学生。",
+"Ich bin auch Student."
+],
+[
+"我们都去。",
+"Wir gehen alle."
+],
+[
+"请再说一次。",
+"Bitte sag es noch einmal."
+]
+]
+},
+{
+"t": "比 – Vergleich",
+"lvl": 2,
+"rule": "A 比 B + Adjektiv: A ist mehr … als B. Mit Unterschied: Adj + 一点儿 / 多了. Verneinung: A 没有 B + Adj (nicht so … wie).",
+"pat": "A 比 B + Adj (+ 一点儿)",
+"ex": [
+[
+"我比他高。",
+"Ich bin größer als er."
+],
+[
+"今天比昨天冷。",
+"Heute ist es kälter als gestern."
+],
+[
+"他没有我忙。",
+"Er ist nicht so beschäftigt wie ich."
+]
+]
+},
+{
+"t": "过 – schon einmal erlebt",
+"lvl": 2,
+"rule": "Verb + 过 drückt Lebenserfahrung aus („schon mal getan“). Verneinung: 没 + V + 过.",
+"pat": "V + 过 · 没 + V + 过",
+"ex": [
+[
+"我去过中国。",
+"Ich war schon einmal in China."
+],
+[
+"你吃过羊肉吗？",
+"Hast du schon mal Lammfleisch gegessen?"
+],
+[
+"我没看过这个电影。",
+"Ich habe diesen Film noch nie gesehen."
+]
+]
+},
+{
+"t": "得 – Komplement des Grades",
+"lvl": 2,
+"rule": "Wie gut / wie schnell etwas getan wird, steht nach 得. Bei einem Objekt wird das Verb wiederholt: 说汉语说得很好.",
+"pat": "V + 得 + (很) Adj",
+"ex": [
+[
+"他说得很好。",
+"Er spricht sehr gut."
+],
+[
+"她跑得很快。",
+"Sie läuft sehr schnell."
+],
+[
+"你写得对。",
+"Du hast es richtig geschrieben."
+]
+]
+},
+{
+"t": "因为 … 所以 …, 虽然 … 但是 …",
+"lvl": 2,
+"rule": "Im Chinesischen stehen beide Teile: 因为 (weil) … 所以 (deshalb) …; 虽然 (obwohl) … 但是 (aber) …. Anders als im Deutschen steht nicht „obwohl … trotzdem“ nur einmal, sondern beide Marker.",
+"pat": "因为 A，所以 B · 虽然 A，但是 B",
+"ex": [
+[
+"因为下雨，所以我不去。",
+"Weil es regnet, gehe ich nicht."
+],
+[
+"虽然很累，但是很高兴。",
+"Obwohl ich müde bin, bin ich froh."
+],
+[
+"因为我生病了，所以没上班。",
+"Weil ich krank war, habe ich nicht gearbeitet."
+]
+]
+},
+{
+"t": "从 … 到 …, 离, 往",
+"lvl": 2,
+"rule": "从 A 到 B = von A bis B (Ort/Zeit). A 离 B + Adj = A ist von B … entfernt. 往 + Richtung + V = in Richtung gehen.",
+"pat": "从 A 到 B · A 离 B 很近/远 · 往 + Richtung",
+"ex": [
+[
+"我从八点到五点工作。",
+"Ich arbeite von acht bis fünf."
+],
+[
+"学校离我家很近。",
+"Die Schule ist nah an meinem Zuhause."
+],
+[
+"请往前走。",
+"Bitte gehen Sie geradeaus."
+]
+]
+},
+{
+"t": "一下, 一点儿 und 吧",
+"lvl": 2,
+"rule": "Verb + 一下 macht eine Handlung „mal kurz / mal eben“. 一点儿 heißt „ein bisschen“ und steht vor Nomen oder nach Adjektiven. 吧 am Satzende macht Vorschläge oder Vermutungen.",
+"pat": "V + 一下 · Adj + 一点儿 · Satz + 吧",
+"ex": [
+[
+"请等一下。",
+"Bitte warten Sie kurz."
+],
+[
+"请说慢一点儿。",
+"Bitte sprechen Sie etwas langsamer."
+],
+[
+"我们走吧。",
+"Lass uns gehen."
+]
+]
+},
+{
+"t": "让, 给 und 告诉",
+"lvl": 2,
+"rule": "让 + Person + V = jemanden etwas tun lassen. 给 + Person + V/Objekt = für/an jemanden. 告诉 + Person + Inhalt = jemandem etwas sagen.",
+"pat": "让/给/告诉 + Person + …",
+"ex": [
+[
+"妈妈让我回家。",
+"Mama lässt mich nach Hause kommen."
+],
+[
+"请给我一杯水。",
+"Bitte gib mir ein Glas Wasser."
+],
+[
+"请告诉我你的名字。",
+"Bitte sag mir deinen Namen."
+]
+]
+},
+{
+"t": "把-Satz: das Objekt vor das Verb stellen",
+"lvl": 3,
+"rule": "Mit 把 wird das Objekt vor das Verb gezogen, wenn man betont, was mit ihm geschieht. Nach dem Verb muss ein Ergebnis oder eine Richtung stehen (上, 完, 开 …) – ein nacktes Verb genügt nicht.",
+"pat": "S + 把 + O + V + Ergebnis",
+"ex": [
+[
+"请把门关上。",
+"Mach bitte die Tür zu."
+],
+[
+"我把作业做完了。",
+"Ich habe die Hausaufgaben fertig gemacht."
+],
+[
+"请你把窗户打开。",
+"Mach bitte das Fenster auf."
+]
+]
+},
+{
+"t": "被-Passiv",
+"lvl": 3,
+"rule": "被 leitet den Handelnden ein: Betroffenes + 被 + Handelnder + Verb + Ergebnis. Der Handelnde darf wegfallen. Meist geht es um etwas Unerwünschtes oder eine Veränderung.",
+"pat": "O + 被 + (Täter) + V + Ergebnis",
+"ex": [
+[
+"我的手机被朋友借走了。",
+"Mein Handy wurde von einem Freund ausgeliehen."
+],
+[
+"蛋糕被他吃完了。",
+"Der Kuchen wurde von ihm aufgegessen."
+],
+[
+"我的自行车被偷了。",
+"Mein Fahrrad wurde gestohlen."
+]
+]
+},
+{
+"t": "如果 … 就 …: Bedingung",
+"lvl": 3,
+"rule": "如果 steht am Anfang des Bedingungssatzes, im Folgesatz steht meist 就 vor dem Verb („dann“). Im Alltag kann 如果 auch wegfallen.",
+"pat": "如果 + Bedingung, (S) + 就 + Folge",
+"ex": [
+[
+"如果明天下雨，我们就不去了。",
+"Wenn es morgen regnet, gehen wir nicht."
+],
+[
+"如果你有时间，就来我家吧。",
+"Wenn du Zeit hast, komm doch zu mir."
+],
+[
+"如果太贵，我就不买。",
+"Wenn es zu teuer ist, kaufe ich es nicht."
+]
+]
+},
+{
+"t": "虽然 … 但是 …: Einräumung",
+"lvl": 3,
+"rule": "Anders als im Deutschen steht im Chinesischen meist auch im zweiten Satzteil ein Bindewort: 虽然 … 但是/可是 … (obwohl … , (aber) …). Beide Wörter gehören zusammen.",
+"pat": "虽然 + A, 但是 + B",
+"ex": [
+[
+"虽然很累，但是我很高兴。",
+"Obwohl ich müde bin, bin ich froh."
+],
+[
+"虽然他很忙，但是还是来了。",
+"Obwohl er beschäftigt ist, ist er doch gekommen."
+],
+[
+"虽然这个贵，但是很好用。",
+"Das hier ist zwar teuer, aber praktisch."
+]
+]
+},
+{
+"t": "越 … 越 …: je … desto …",
+"lvl": 3,
+"rule": "Zwei Verben oder Adjektive, die sich gemeinsam steigern: 越 vor jedem von beiden.",
+"pat": "越 + A + 越 + B",
+"ex": [
+[
+"雨越下越大。",
+"Der Regen wird immer stärker."
+],
+[
+"他越说越快。",
+"Er spricht immer schneller."
+],
+[
+"汉语越学越有意思。",
+"Je mehr man Chinesisch lernt, desto interessanter wird es."
+]
+]
+},
+{
+"t": "才 und 就: spät oder früh",
+"lvl": 3,
+"rule": "Beide stehen vor dem Verb. 才 betont, dass etwas später oder mühsamer ist als erwartet („erst“), 就 dass es früher oder schneller geschieht („schon“).",
+"pat": "Zeit + 才 + V (erst) / Zeit + 就 + V (schon)",
+"ex": [
+[
+"他十点才起床。",
+"Er steht erst um zehn Uhr auf."
+],
+[
+"他八点就到了。",
+"Er war schon um acht da."
+],
+[
+"我昨天晚上才知道。",
+"Ich habe es erst gestern Abend erfahren."
+]
+]
+},
+{
+"t": "地: Adjektiv + 地 + Verb",
+"lvl": 3,
+"rule": "Mit 地 wird ein Adjektiv oder Adverb zur Art-und-Weise-Angabe vor dem Verb: „freudig sagen“, „langsam gehen“. Bei einsilbigen Adjektiven fällt 地 oft weg (慢走).",
+"pat": "Adj. + 地 + V",
+"ex": [
+[
+"他高兴地说：“谢谢！”",
+"Er sagte erfreut: „Danke!“"
+],
+[
+"她认真地学习。",
+"Sie lernt gewissenhaft."
+],
+[
+"孩子们安静地坐着。",
+"Die Kinder sitzen ruhig da."
+]
+]
+},
+{
+"t": "还是 und 或者: „oder“",
+"lvl": 3,
+"rule": "还是 benutzt man in Entscheidungsfragen („Tee oder Kaffee?“), 或者 in Aussagen („Tee oder Kaffee, egal“).",
+"pat": "A 还是 B？ / A 或者 B",
+"ex": [
+[
+"你喝茶还是喝咖啡？",
+"Trinkst du Tee oder Kaffee?"
+],
+[
+"我们坐地铁或者打车。",
+"Wir nehmen die U-Bahn oder ein Taxi."
+],
+[
+"你想今天去还是明天去？",
+"Willst du heute oder morgen gehen?"
+]
+]
+},
+{
+"t": "除了 … 都/还 …",
+"lvl": 3,
+"rule": "除了 heißt „außer“ (dann folgt 都) oder „außer … auch noch“ (dann folgt 还/也).",
+"pat": "除了 A，都 … / 除了 A，还 …",
+"ex": [
+[
+"除了他，大家都来了。",
+"Außer ihm sind alle gekommen."
+],
+[
+"除了英语，他还会说汉语。",
+"Außer Englisch kann er auch Chinesisch."
+],
+[
+"除了周末，我每天都工作。",
+"Außer am Wochenende arbeite ich jeden Tag."
+]
+]
+}
 ]
