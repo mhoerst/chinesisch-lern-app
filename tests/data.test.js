@@ -41,3 +41,17 @@ test('licenses: notices are shipped with the app and cached by the service worke
   const sw = fs.readFileSync(new URL('../site/sw.js', import.meta.url), 'utf8'); for (const f of ['js/logic.js', 'js/more.js', 'data/drills.js', 'data/comps.js', 'vendor/hanzi-writer-data-ARPHICPL.txt']) assert.ok(sw.includes(f), f);
   assert.ok(fs.readFileSync(new URL('../NOTICE.md', import.meta.url), 'utf8').includes('Arphic'));
 });
+
+test('icons use SVG (no PNG) and service worker cache is bumped', () => {
+  const man = fs.readFileSync(new URL('../site/manifest.webmanifest', import.meta.url), 'utf8');
+  const html = fs.readFileSync(new URL('../site/index.html', import.meta.url), 'utf8');
+  const sw = fs.readFileSync(new URL('../site/sw.js', import.meta.url), 'utf8');
+  assert.match(man, /icons\/icon\.svg/);
+  assert.doesNotMatch(man, /\.png/);
+  assert.match(html, /apple-touch-icon" href="icons\/icon\.svg"/);
+  assert.doesNotMatch(html, /apple-touch-icon\.png/);
+  assert.match(sw, /hanyu-v3/);
+  assert.doesNotMatch(sw, /hanyu-v2/);
+  assert.match(sw, /icons\/icon\.svg/);
+  assert.doesNotMatch(sw, /icon-192\.png|icon-512\.png|apple-touch-icon\.png/);
+});
