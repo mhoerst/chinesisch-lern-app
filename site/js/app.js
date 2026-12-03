@@ -3,6 +3,8 @@ import { GRAMMAR } from '../data/grammar.js';
 import * as S from './srs.js';
 import * as store from './store.js';
 import * as speech from './speech.js';
+import * as L from './logic.js';
+import { install as installMore } from './more.js';
 import { TONE_SETS, SANDHI, TONES, RADICALS, STROKE_RULES } from './extra.js';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -40,7 +42,7 @@ function dueList(now = Date.now()) {
 function stats() {
   const log = st().log, now = Date.now(); let n = 0, c = 0;
   for (let i = 0; i < 30; i++) { const e = log[S.dayKey(now - i * S.DAY)]; if (e) { n += e.n; c += e.c; } }
-  const lv = [1, 2].map(l => { const ws = VOCAB.filter(w => w.lvl === l); return { l, total: ws.length, learned: ws.filter(w => isWordLearned(w.id)).length, seen: ws.filter(w => st().introduced[w.id]).length }; });
+  const lv = [1, 2, 3].map(l => { const ws = VOCAB.filter(w => w.lvl === l); return { l, total: ws.length, learned: ws.filter(w => isWordLearned(w.id)).length, seen: ws.filter(w => st().introduced[w.id]).length }; });
   return { n, acc: n ? Math.round(100 * c / n) : null, lv, streak: S.streak(log, now), today: log[S.dayKey()] || { n: 0, c: 0, nw: 0 } };
 }
 
@@ -49,7 +51,7 @@ function applyTheme() { document.documentElement.dataset.theme = st().settings.t
 
 // ---------- nav / router ----------
 const TABS = [['home', '首', 'Start'], ['learn', '学', 'Lernen'], ['tones', '声', 'Töne'], ['write', '写', 'Schreiben'], ['more', '更', 'Mehr']];
-const PARENT = { grammar: 'more', vocab: 'more', settings: 'more' };
+const PARENT = { grammar: 'more', vocab: 'more', settings: 'more', satz: 'more', evening: 'home', strich: 'write', about: 'more' };
 function renderNav(active) {
   $('#nav').innerHTML = `<div class="brand zh">汉语 <span style="font-weight:500;font-size:14px;color:var(--mut)">Hanyu</span></div>` +
     TABS.map(([k, ic, l]) => `<a href="#/${k}" ${(PARENT[active] || active) === k ? 'aria-current="page"' : ''}><span class="ic">${ic}</span>${l}</a>`).join('');
@@ -67,12 +69,12 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-say]
 // ---------- HOME ----------
 views.home = main => {
   const s = stats(), goal = st().settings.goal, p = Math.min(100, Math.round(100 * s.today.n / goal)), due = dueList().length, avail = Math.min(newLimitLeft(), nextNewWords(99).length);
-  const learnedAll = s.lv[0].learned + s.lv[1].learned, seenAll = s.lv[0].seen + s.lv[1].seen;
+  const learnedAll = s.lv.reduce((a, l) => a + l.learned, 0), seenAll = s.lv.reduce((a, l) => a + l.seen, 0);
   const days = [...Array(7)].map((_, i) => { const t = Date.now() - (6 - i) * S.DAY; return { d: new Date(t).toLocaleDateString('de-DE', { weekday: 'short' }), n: st().log[S.dayKey(t)]?.n || 0 }; });
   const max = Math.max(5, ...days.map(d => d.n));
   const left = VOCAB.length - seenAll, eta = st().settings.newPerDay ? Math.ceil(left / st().settings.newPerDay) : 0;
   main.innerHTML = `
-  <h1>Willkommen zurück 👋</h1><p class="sub">Chinesisch von null – HSK 1 und 2, in kleinen täglichen Schritten.</p>
+  <h1>Willkommen zurück 👋</h1><p class="sub">Chinesisch von null – HSK 1 bis 3, in kleinen täglichen Schritten.</p>
   <div class="card row" style="gap:18px">
     <div class="ring" style="--p:${p}"><div><span><b>${s.today.n}</b><br><small>von ${goal}</small></span></div></div>
     <div class="sp"><h3>Tagesziel</h3><p class="muted small" style="margin:0 0 10px">${p >= 100 ? '🎉 Geschafft! Jede weitere Karte ist Bonus.' : `Noch ${goal - s.today.n} Wiederholungen bis zum Ziel.`}</p>
@@ -87,13 +89,19 @@ views.home = main => {
     ${s.lv.map(l => `<div class="lv"><div class="row"><span>HSK ${l.l}</span><span class="muted">${l.learned} gelernt · ${l.seen} gesehen · ${l.total} gesamt</span></div><div class="bar seen"><i style="width:${100 * l.seen / l.total}%"><i style="display:block;width:${l.seen ? 100 * l.learned / l.seen : 0}%;background:var(--ok)"></i></i></div></div>`).join('')}
     <p class="muted small" style="margin:10px 0 0">Mit ${st().settings.newPerDay} neuen Wörtern pro Tag bist du in etwa <b>${eta} Tagen</b> durch alle ${VOCAB.length} Wörter (${learnedAll} sicher gelernt).</p></div>
   <div class="card"><h3>Letzte 7 Tage</h3><div class="week">${days.map(d => `<div><i style="height:${Math.round(56 * d.n / max)}px"></i>${d.d}</div>`).join('')}</div></div>
-  <div class="grid2"><a class="btn" href="#/tones">🎧 Töne üben</a><a class="btn" href="#/write">✍️ Schreiben üben</a></div>`;
+  ${calibCard()}
+  <div class="grid2"><a class="btn" href="#/tones">🎧 Töne üben</a><a class="btn" href="#/write">✍️ Schreiben üben</a></div>
+  <div class="grid2" style="margin-top:12px"><a class="btn" href="#/satz">🧩 Satzbau</a><a class="btn" id="evn" href="#/evening">🌙 Abend-Wiederholung (${(st().misses[S.dayKey()] || []).length})</a></div>`;
 };
 
+function calibCard() {
+  const rows = L.calibSummary(st().calib); const tot = rows.reduce((a, r) => a + r.n, 0);
+  return `<div class="card" id="calib"><h3>Selbsteinschätzung</h3>${tot ? rows.map(r => `<div class="row small"><span>${r.label}</span><span class="sp"></span><span class="muted">${r.n ? `${r.c} von ${r.n} richtig (${r.pct} %)` : '–'}</span></div>`).join('') : '<p class="muted small" style="margin:0">Noch keine Daten. Vor dem Aufdecken einer Karte gibst du an, wie sicher du bist – so siehst du, ob dein Gefühl zur Trefferquote passt.</p>'}<p class="muted small" style="margin:8px 0 0">${esc(L.calibHint(st().calib))}</p></div>`;
+}
 // ---------- LEARN ----------
 let sess = null;
 function buildSession() {
-  const now = Date.now(); const due = shuffle(dueList(now));
+  const now = Date.now(); const dl = dueList(now); const due = st().settings.interleave ? L.interleave(dl, x => BYID[x.id].lvl + x.dir) : shuffle(dl);
   const nw = nextNewWords(newLimitLeft()); const news = [];
   nw.forEach(w => { st().introduced[w.id] = true; today().nw += 1; ensureCards(w.id, now); enabledDirs().forEach(d => news.push({ id: w.id, dir: d, card: cardOf(w.id, d), isNew: true })); });
   store.save();
@@ -102,7 +110,7 @@ function buildSession() {
 views.learn = main => {
   sess = buildSession();
   if (!sess.queue.length) { main.innerHTML = `<h1>Lernen</h1><div class="card" style="text-align:center"><div class="hz sm">🎉</div><h3>Heute ist nichts fällig.</h3><p class="muted">Komm später wieder, oder erhöhe die Zahl neuer Wörter pro Tag in den Einstellungen.</p><a class="btn primary" href="#/home">Zur Übersicht</a></div>`; return; }
-  const key = e => { if (!sess || !$('#lc')) return; if (e.key === ' ' || e.key === 'Enter') { if (!sess.shown) { e.preventDefault(); reveal(); } } else if (sess.shown && '1234'.includes(e.key)) grade(+e.key - 1); };
+  const key = e => { if (!sess || !$('#lc')) return; if (e.target.closest && e.target.closest('input,textarea')) { if (e.key === 'Enter' && !sess.shown && e.target.id === 'tip') { e.preventDefault(); reveal(false, 1); } return; } if (e.key === ' ' || e.key === 'Enter') { if (!sess.shown) { e.preventDefault(); reveal(); } } else if (sess.shown && '1234'.includes(e.key)) grade(+e.key - 1); };
   document.addEventListener('keydown', key); cleanups.push(() => document.removeEventListener('keydown', key));
   drawCard(main);
 };
@@ -118,17 +126,28 @@ function drawCard(main = $('#main')) {
   main.innerHTML = `<div class="row small muted" style="margin-bottom:6px"><span>${DIRS[dir]}</span><span class="sp"></span><span class="tag">${isNew ? 'NEU' : c.state === 'review' ? 'Wiederholung' : 'Lernschritt'}</span><span class="tag">HSK ${w.lvl}</span></div>
   <div class="prog"><i style="width:${pct}%"></i></div>
   <div class="card" id="lc"><div id="front">${front}</div><div id="back" hidden></div></div>
-  <div id="ctl"><button class="primary block" id="show">Antwort zeigen</button></div>`;
-  $('#show').onclick = reveal;
+  <div id="ctl">${predictUi(isNew)}</div>`;
+  sess.conf = null;
+  $('#show').onclick = () => reveal(false);
+  main.querySelectorAll('[data-conf]').forEach(b => b.onclick = () => reveal(false, +b.dataset.conf));
   if (dir === 'aud' && st().settings.autoplay) setTimeout(() => say(w.h), 250);
   if (isNew) reveal(true);
 }
-function reveal(fromNew) {
+function predictUi(isNew) {
+  if (isNew || !st().settings.predict) return '<button class="primary block" id="show">Antwort zeigen</button>';
+  return `<input id="tip" class="tip" placeholder="Dein Tipp (optional): Bedeutung oder Pinyin" autocomplete="off" style="width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:10px">
+  <p class="muted small" style="margin:0 0 6px;text-align:center">Wie sicher bist du? Dann wird die Antwort gezeigt.</p>
+  <div class="grid3">${[[0, 'Keine Ahnung'], [1, 'Unsicher'], [2, 'Sicher']].map(([k, n]) => `<button data-conf="${k}">${n}</button>`).join('')}</div><button id="show" class="block" style="margin-top:8px;opacity:.8">Ohne Einschätzung zeigen</button>`;
+}
+function reveal(fromNew, conf) {
+  if (sess.shown) return;
+  const tipEl = $('#tip'); sess.tip = tipEl ? tipEl.value.trim() : ''; sess.conf = typeof conf === 'number' ? conf : null;
   const it = sess.queue[sess.i], w = BYID[it.id], dir = it.dir, c = cardOf(it.id, dir); sess.shown = true;
   $('#back').hidden = false;
-  $('#back').innerHTML = `${dir === 'rec' ? '' : `<div class="hz sm zh">${hzHtml(w)}</div>`}
+  $('#back').innerHTML = `${sess.tip ? `<p class="small muted">Dein Tipp: <b>${esc(sess.tip)}</b></p>` : ''}${dir === 'rec' ? '' : `<div class="hz sm zh">${hzHtml(w)}</div>`}
     <div class="py zh">${pyHtml(w)} ${speakBtn(w.h)}</div><div class="de">${esc(w.de)}</div>
-    <div class="ex"><div>${ruby(w.ex, w.exPy)}</div><div class="muted small" style="margin-top:6px">${esc(w.exDe)} ${speakBtn(w.ex)}</div></div>`;
+    <div class="ex"><div>${ruby(w.ex, w.exPy)}</div><div class="muted small" style="margin-top:6px">${esc(w.exDe)} ${speakBtn(w.ex)}</div></div>${mnemoRow(w)}`;
+  $('#back').querySelectorAll('[data-mn]').forEach(b => b.onclick = () => charDialog(b.dataset.mn));
   if (dir === 'prod' || dir === 'aud') $('#front').style.opacity = dir === 'aud' ? 1 : .65;
   const now = Date.now();
   const names = ['Nochmal', 'Schwer', 'Gut', 'Leicht'];
@@ -136,10 +155,16 @@ function reveal(fromNew) {
   $('#ctl').querySelectorAll('[data-g]').forEach(b => b.onclick = () => grade(+b.dataset.g));
   if (dir === 'rec' && st().settings.autoplay && !fromNew) say(w.h);
 }
+function mnemoRow(w) {
+  const cs = [...new Set([...w.h])]; const notes = cs.filter(c => st().mnemo[c]);
+  return `<div class="small" style="margin-top:8px">${notes.map(c => `<div class="muted">💡 <span class="zh">${esc(c)}</span>: ${esc(st().mnemo[c])}</div>`).join('')}<span class="muted">Merkhilfe bearbeiten: </span>${cs.map(c => `<button data-mn="${esc(c)}" class="zh" style="min-height:32px;padding:2px 10px">${esc(c)}</button>`).join(' ')}</div>`;
+}
 function grade(g) {
   if (!sess.shown) return; const it = sess.queue[sess.i]; const key = it.id + ':' + it.dir; const now = Date.now();
   const nc = S.review(cardOf(it.id, it.dir), g, now); st().cards[key] = nc;
   const t = today(); t.n++; if (g > 0) t.c++;
+  if (sess.conf !== null && sess.conf !== undefined && cardOf(it.id, it.dir) && it.card.state !== 'new') L.recordCalib(st().calib, sess.conf, g >= 2);
+  if (g === 0) L.recordMiss(st().misses, S.dayKey(), it.id);
   if (nc.state !== 'review' && nc.due - now < 20 * S.MIN) sess.queue.push({ ...it, card: nc });
   sess.i++; sess.done++; store.save(); drawCard();
 }
@@ -203,13 +228,13 @@ let wstate = { tab: 'chars', lvl: 0 }; let strokesP = null;
 function loadStrokes() { return strokesP || (strokesP = fetch('data/strokes.json').then(r => r.json())); }
 const charLvl = c => Math.min(...VOCAB.filter(w => w.h.includes(c)).map(w => w.lvl));
 views.write = main => {
-  main.innerHTML = `<h1>Schreiben</h1><p class="sub">Strichfolge ansehen, nachschreiben, Radikale kennen.</p>
+  main.innerHTML = `<h1>Schreiben</h1><p class="sub">Strichfolge ansehen, nachschreiben, Radikale kennen.</p><a class="btn primary block" href="#/strich" style="margin-bottom:12px">✍️ Strichfolge-Training starten</a>
   <div class="seg">${[['chars', 'Zeichen'], ['rad', 'Radikale'], ['rules', 'Strichregeln']].map(([k, l]) => `<button data-t="${k}" aria-pressed="${wstate.tab === k}">${l}</button>`).join('')}</div><div id="wv"></div>`;
   main.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { wstate.tab = b.dataset.t; views.write(main); });
   const el = $('#wv');
   if (wstate.tab === 'chars') {
     const list = CHARS.filter(c => !wstate.lvl || charLvl(c) === wstate.lvl);
-    el.innerHTML = `<div class="row" style="margin-bottom:12px">${[[0, 'Alle'], [1, 'HSK 1'], [2, 'HSK 2']].map(([l, n]) => `<button data-l="${l}" aria-pressed="${wstate.lvl === l}" class="${wstate.lvl === l ? 'primary' : ''}" style="min-height:38px;padding:6px 14px">${n}</button>`).join('')}<span class="sp"></span><button id="rnd">🎲 Zufällig üben</button></div>
+    el.innerHTML = `<div class="row" style="margin-bottom:12px">${[[0, 'Alle'], [1, 'HSK 1'], [2, 'HSK 2'], [3, 'HSK 3']].map(([l, n]) => `<button data-l="${l}" aria-pressed="${wstate.lvl === l}" class="${wstate.lvl === l ? 'primary' : ''}" style="min-height:38px;padding:6px 14px">${n}</button>`).join('')}<span class="sp"></span><button id="rnd">🎲 Zufällig üben</button></div>
     <p class="muted small">${list.length} Zeichen – tippe eins an.</p><div class="chars zh">${list.map(c => `<button data-c="${c}" class="${st().writing[c] ? 'done' : ''}">${c}</button>`).join('')}</div>`;
     el.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { wstate.lvl = +b.dataset.l; views.write(main); });
     el.querySelectorAll('[data-c]').forEach(b => b.onclick = () => charDialog(b.dataset.c));
@@ -227,7 +252,8 @@ async function charDialog(c, random) {
   dlg.innerHTML = `<div class="row"><span class="tag">HSK ${charLvl(c)}</span><span class="sp"></span><button id="x" aria-label="Schließen" style="min-height:36px;padding:4px 12px">✕</button></div>
   <div class="py zh" id="cpy">${esc(c)}</div><div id="wr"></div><div id="msg" class="muted small" style="text-align:center;min-height:22px"></div>
   <div class="row" style="justify-content:center;margin:8px 0"><button id="anim">▶︎ Animation</button><button id="quiz" class="primary">✍️ Üben</button><button id="out">Umriss</button></div>
-  <div class="small">${words.slice(0, 5).map(w => `<div class="ge row"><span class="zh" style="font-size:22px">${hzHtml(w)}</span><span class="sp">${pyHtml(w)} · ${esc(w.de)}</span>${speakBtn(w.h)}</div>`).join('')}</div>${random ? '<button id="nx" class="block" style="margin-top:10px">Nächstes Zeichen 🎲</button>' : ''}`;
+  <div class="small">${words.slice(0, 5).map(w => `<div class="ge row"><span class="zh" style="font-size:22px">${hzHtml(w)}</span><span class="sp">${pyHtml(w)} · ${esc(w.de)}</span>${speakBtn(w.h)}</div>`).join('')}</div>${random ? '<button id="nx" class="block" style="margin-top:10px">Nächstes Zeichen 🎲</button>' : ''}${more.mnemoBlock(c)}`;
+  more.bindMnemo(c);
   if (!dlg.open) dlg.showModal(); $('#x').onclick = () => dlg.close();
   const w0 = words[0], idx = w0 ? [...w0.h].indexOf(c) : -1; if (w0 && w0.s[idx]) $('#cpy').innerHTML = `<span class="zh tone${w0.s[idx].tone}">${esc(w0.s[idx].py)}</span> ${esc(c)}`;
   let data; try { data = await loadStrokes(); } catch { $('#msg').textContent = 'Strichdaten konnten nicht geladen werden (offline und noch nicht im Cache?).'; return; }
@@ -246,10 +272,13 @@ async function charDialog(c, random) {
 // ---------- MORE / GRAMMAR / VOCAB / SETTINGS ----------
 views.more = main => {
   main.innerHTML = `<h1>Mehr</h1><div class="list card" style="padding:4px 16px">
-  <a class="item" href="#/grammar"><span class="h">📘</span><span class="m"><b>Grammatik</b><br>${GRAMMAR.length} Kurzlektionen für HSK 1–2</span></a>
+  <a class="item" href="#/grammar"><span class="h">📘</span><span class="m"><b>Grammatik</b><br>${GRAMMAR.length} Kurzlektionen für HSK 1–3</span></a>
+  <a class="item" href="#/satz"><span class="h">🧩</span><span class="m"><b>Satzbau-Übungen</b><br>Wörter in die richtige Reihenfolge bringen</span></a>
+  <a class="item" href="#/evening"><span class="h">🌙</span><span class="m"><b>Abend-Wiederholung</b><br>Die Wörter, die heute daneben gingen</span></a>
+  <a class="item" href="#/about"><span class="h">ℹ️</span><span class="m"><b>Quellen & Lizenzen</b><br>Wortliste, Strichdaten, Software</span></a>
   <a class="item" href="#/vocab"><span class="h">📚</span><span class="m"><b>Wortschatz</b><br>Alle ${VOCAB.length} Wörter durchsuchen</span></a>
   <a class="item" href="#/settings"><span class="h">⚙️</span><span class="m"><b>Einstellungen & Daten</b><br>Ziele, Richtungen, Design, Export/Import</span></a></div>
-  <p class="muted small">Wortschatz: offizielle Wortliste HSK 2.0 (2012, Stufen 1–2 von 6; Hanban/CLEC). Funktioniert komplett offline. Daten bleiben nur auf diesem Gerät.</p>`;
+  <p class="muted small">Wortschatz: offizielle Wortliste HSK 2.0 (2012, Stufen 1–3 von 6; Hanban/CLEC). Funktioniert komplett offline. Daten bleiben nur auf diesem Gerät.</p>`;
 };
 views.grammar = main => {
   main.innerHTML = `<h1>Grammatik</h1><p class="sub">Kurz, mit Mustern und Beispielen. Hake ab, was du verstanden hast.</p>` +
@@ -257,7 +286,7 @@ views.grammar = main => {
   main.querySelectorAll('[data-gd]').forEach(cb => cb.onchange = () => { st().grammarDone[cb.dataset.gd] = cb.checked || undefined; if (!cb.checked) delete st().grammarDone[cb.dataset.gd]; store.save(); });
 };
 views.vocab = main => {
-  main.innerHTML = `<h1>Wortschatz</h1><p class="sub">${VOCAB.length} Wörter · HSK 1: ${VOCAB.filter(w => w.lvl === 1).length} · HSK 2: ${VOCAB.filter(w => w.lvl === 2).length}</p><input type="search" id="q" placeholder="Suchen (Hanzi, Pinyin, Deutsch)…" aria-label="Suchen"><div id="vl" class="list" style="margin-top:10px"></div>`;
+  main.innerHTML = `<h1>Wortschatz</h1><p class="sub">${VOCAB.length} Wörter · HSK 1: ${VOCAB.filter(w => w.lvl === 1).length} · HSK 2: ${VOCAB.filter(w => w.lvl === 2).length} · HSK 3: ${VOCAB.filter(w => w.lvl === 3).length}</p><input type="search" id="q" placeholder="Suchen (Hanzi, Pinyin, Deutsch)…" aria-label="Suchen"><div id="vl" class="list" style="margin-top:10px"></div>`;
   const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const draw = () => { const q = norm($('#q').value.trim()); const l = VOCAB.filter(w => !q || w.h.includes(q) || norm(w.s.map(x => x.py).join('')).includes(q.replace(/\s/g, '')) || norm(w.de).includes(q)).slice(0, 120);
     $('#vl').innerHTML = l.map(w => `<button class="item" data-w="${w.id}"><span class="h zh">${hzHtml(w)}</span><span class="m"><b>${pyHtml(w)}</b><br>${esc(w.de)}</span><span class="tag">${w.lvl}</span>${isWordLearned(w.id) ? '✅' : ''}</button>`).join('') || '<p class="muted">Nichts gefunden.</p>'; 
@@ -279,6 +308,10 @@ views.settings = main => {
     <label class="sw"><span>Hanzi → Bedeutung <span class="muted small">(immer an)</span></span><input type="checkbox" checked disabled></label>
     <label class="sw"><span>Deutsch → Hanzi</span><input type="checkbox" id="d-prod" ${s.dirs.prod ? 'checked' : ''}></label>
     <label class="sw"><span>Audio → Hanzi</span><input type="checkbox" id="d-aud" ${s.dirs.aud ? 'checked' : ''}></label>
+    <h3 style="margin-top:16px">Lernmethoden</h3>
+    <label class="sw"><span>Erst tippen, dann aufdecken <span class="muted small">(Tipp + Einschätzung vor der Antwort)</span></span><input type="checkbox" id="pred" ${s.predict ? 'checked' : ''}></label>
+    <label class="sw"><span>Stufen und Kartentypen mischen <span class="muted small">(Interleaving)</span></span><input type="checkbox" id="ilv" ${s.interleave ? 'checked' : ''}></label>
+    <p class="muted small" style="margin:4px 0 10px">Beides fühlt sich anstrengender an als reines Wiederholen. Die Forschung dazu zeigt eher kleine bis mittlere Effekte beim langfristigen Behalten – probiere es aus und vergleiche selbst.</p>
     <label class="sw"><span>Audio automatisch abspielen</span><input type="checkbox" id="ap" ${s.autoplay ? 'checked' : ''}></label>
     <label class="small">Sprechtempo<input type="range" id="rate" min="0.5" max="1.1" step="0.05" value="${s.rate}" style="width:100%"></label></div>
   <div class="card"><h3>Design</h3><select id="theme" aria-label="Design"><option value="auto">Automatisch (System)</option><option value="light">Hell</option><option value="dark">Dunkel</option></select></div>
@@ -286,11 +319,12 @@ views.settings = main => {
   <div class="card"><h3>Daten</h3><p class="muted small" style="margin-top:0">Alles liegt nur im Browser dieses Geräts (localStorage). Sichere regelmäßig per Export – z. B. um vom iPhone auf den Mac umzuziehen.</p>
     <div class="row"><button id="exp">⬇︎ Export (JSON)</button><label class="btn" for="imp">⬆︎ Import</label><input type="file" id="imp" accept="application/json,.json" hidden></div>
     <p class="muted small" id="impmsg"></p><button id="rst" style="color:var(--t1)">Alles zurücksetzen</button></div>
-  <p class="muted small">Hanyu Lernen · Strichdaten: Make Me a Hanzi (Arphic Public License) via hanzi-writer · Wortliste HSK 2.0</p>`;
+  <p class="muted small">Hanyu Lernen · Strichdaten: Make Me a Hanzi (Arphic Public License) via hanzi-writer · Wortliste HSK 2.0 · <a href="#/about">Quellen & Lizenzen</a></p>`;
   $('#theme').value = s.theme; $('#theme').onchange = e => { s.theme = e.target.value; applyTheme(); store.save(); };
   $('#npd').onchange = e => { s.newPerDay = Math.max(0, Math.min(50, +e.target.value || 0)); store.save(); };
   $('#goal').onchange = e => { s.goal = Math.max(5, Math.min(500, +e.target.value || 20)); store.save(); };
   $('#d-prod').onchange = e => { s.dirs.prod = e.target.checked; store.save(); }; $('#d-aud').onchange = e => { s.dirs.aud = e.target.checked; store.save(); };
+  $('#pred').onchange = e => { s.predict = e.target.checked; store.save(); }; $('#ilv').onchange = e => { s.interleave = e.target.checked; store.save(); };
   $('#ap').onchange = e => { s.autoplay = e.target.checked; store.save(); }; $('#rate').onchange = e => { s.rate = +e.target.value; store.save(); };
   $('#exp').onclick = () => { const b = new Blob([store.exportJSON()], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `hanyu-lernen-${S.dayKey()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); toast('Export erstellt.'); };
   $('#imp').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { store.importJSON(await f.text()); applyTheme(); views.settings(main); $('#impmsg').textContent = '✅ Import erfolgreich.'; toast('Import erfolgreich'); } catch (err) { $('#impmsg').textContent = '❌ ' + err.message; } };
@@ -298,6 +332,7 @@ views.settings = main => {
 };
 
 // ---------- boot ----------
+const more = installMore({ $, esc, st, store, S, VOCAB, CHARS, BYID, views, ruby, pyHtml, hzHtml, speakBtn, toast, shuffle, loadStrokes, charLvl, cleanups, say, audioNotice });
 store.load(); applyTheme();
 window.__hanyu = { store, S, VOCAB, views };
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
