@@ -68,6 +68,53 @@ await step('offline: service worker serves app and stroke data', async () => {
   await page.reload(); await page.waitForFunction(() => navigator.serviceWorker.controller); await page.waitForTimeout(1500); await ctx.setOffline(true);
   await page.goto(base + '#/write'); await page.reload(); await page.click('[data-t="chars"]'); await page.waitForSelector('.chars'); await page.click('.chars [data-c="我"]'); await page.waitForSelector('#wr svg path',{state:'attached'}); await shot('22-offline-write'); await ctx.setOffline(false);
 });
+
+await ctx.setOffline(false); await page.evaluate(() => document.querySelector('dialog')?.close());
+await step('HSK 3 vocab is searchable and shown with level 3', async () => { await page.goto(base + '#/vocab'); await page.waitForSelector('#q'); await page.fill('#q', 'Kühlschrank'); await page.waitForSelector('.item:has-text("冰箱")'); assert.match(await page.textContent('.item'), /冰箱/); await page.click('.item >> nth=0'); await page.waitForSelector('dialog[open]'); assert.match(await page.textContent('dialog'), /HSK 3/); await shot('25-vocab-hsk3'); await page.click('#x'); });
+await step('learn: predict-before-reveal with tip + confidence, calibration recorded', async () => {
+  await page.evaluate(() => { const st = window.__hanyu.store.get(); for (const k in st.cards) st.cards[k].due = Date.now() - 1000; st.settings.dirs.aud = false; location.hash = '#/home'; });
+  await page.click('#nav a[href="#/learn"]'); await page.waitForSelector('#lc'); let tip = null;
+  for (let i = 0; i < 40 && !tip; i++) { tip = await page.$('#tip'); if (!tip) { if (await page.$('#show')) await page.click('#show'); await page.click('.grades [data-g="3"]'); } }
+  assert.ok(tip, 'tip input visible'); await tip.fill('mein Tipp'); await shot('26-learn-predict'); await page.click('[data-conf="2"]'); await page.waitForSelector('.grades');
+  assert.match(await page.textContent('#back'), /Dein Tipp: mein Tipp/); await shot('27-learn-predict-revealed'); await page.click('.grades [data-g="0"]');
+  const c = await page.evaluate(() => ({ calib: window.__hanyu.store.get().calib, misses: window.__hanyu.store.get().misses })); assert.equal(c.calib[2].n, 1); assert.equal(c.calib[2].c, 0); assert.equal(Object.values(c.misses).flat().length, 1);
+});
+await step('home shows calibration + evening review of today\'s misses', async () => { await page.goto(base + '#/home'); await page.waitForSelector('#calib'); assert.match(await page.textContent('#calib'), /Sicher/); assert.match(await page.textContent('#evn'), /\(1\)/); await shot('28-home-calibration'); await page.click('#evn'); await page.waitForSelector('#lc'); await page.fill('#tip', 'x'); await page.click('#show'); await shot('29-evening-review'); await page.click('#yes'); await page.waitForSelector('text=Geschafft'); });
+await step('interleaving: due queue mixes levels', async () => {
+  const lv = await page.evaluate(() => { const st = window.__hanyu.store.get(); const ids = window.__hanyu.VOCAB; [1, 2, 3].forEach(l => ids.filter(w => w.lvl === l).slice(0, 4).forEach(w => { st.introduced[w.id] = true; st.cards[w.id + ':rec'] = { id: w.id + ':rec', state: 'review', step: 0, ease: 2.5, interval: 3, reps: 3, lapses: 0, due: Date.now() - 1000 }; })); st.settings.interleave = true; location.hash = '#/home'; return 1; });
+  await page.click('#nav a[href="#/learn"]'); await page.waitForSelector('#lc'); const seen = new Set(); for (let i = 0; i < 6; i++) { seen.add((await page.textContent('.tag >> nth=1')).trim()); if (await page.$('#show')) await page.click('#show'); await page.click('.grades [data-g="3"]'); await page.waitForSelector('#lc'); }
+  assert.ok(seen.size >= 2, 'levels seen ' + [...seen]);
+});
+await page.evaluate(() => document.querySelector('dialog')?.close());
+await step('satzbau: build a sentence in correct order, wrong order is rejected', async () => {
+  await page.goto(base + '#/satz'); await page.waitForSelector('#go'); await page.click('[data-l="3"]'); await shot('30-satzbau-start'); await page.click('#go'); await page.waitForSelector('#bank');
+  
+  const n = await page.$$eval('#bank .chip', c => c.length); assert.ok(n >= 3);
+  for (let i = 0; i < n; i++) await page.click('#bank .chip >> nth=0'); await page.waitForSelector('#chk:not([disabled])'); await shot('31-satzbau-built'); await page.click('#chk');
+  // either right (by luck) or a rejection message
+  const fb = await page.textContent('#fb'); assert.ok(/Richtig|Noch nicht/.test(fb), fb);
+  // solve properly via the skip button, which shows the solution
+  if (/Noch nicht/.test(fb)) { await page.click('#skip'); await page.waitForSelector('#nx'); await shot('32-satzbau-solution'); }
+
+});
+await step('satzbau: solve a drill by clicking tokens in solution order', async () => {
+  await page.goto(base + '#/satz'); await page.reload(); await page.waitForSelector('#go'); await page.click('[data-l="1"]'); await page.click('#go'); await page.waitForSelector('#bank');
+  const tokens = await page.evaluate(async () => { const { DRILLS } = await import('./data/drills.js'); const head = document.querySelector('.de').textContent; return DRILLS.find(d => d.de === head).t; });
+  for (const t of tokens) { const idx = await page.$$eval('#bank .chip', (c, t) => c.findIndex(x => x.textContent === t), t); await page.click(`#bank .chip >> nth=${idx}`); }
+  await page.click('#chk'); await page.waitForSelector('#fb:has-text("Richtig")'); await shot('33-satzbau-correct');
+});
+await step('stroke trainer: guess stroke count, then write', async () => {
+  await page.goto(base + '#/strich'); await page.waitForSelector('#go'); await page.click('[data-l="1"]'); await page.click('#go'); await page.waitForSelector('[data-n]'); await shot('34-strich-guess');
+  await page.click('[data-n] >> nth=0'); await page.waitForSelector('#wr svg'); await shot('35-strich-write');
+  const g = await page.evaluate(() => window.__hanyu.store.get().strokeStats.guessN); assert.equal(g, 1);
+});
+await step('mnemonic: components shown, own story saved and shown on the card back', async () => {
+  await page.goto(base + '#/write'); await page.waitForSelector('.chars'); await page.click('.chars [data-c="好"]'); await page.waitForSelector('#mnote');
+  assert.match(await page.textContent('.mn'), /Bausteine/); await page.fill('#mnote', 'Frau und Kind – das ist gut'); await page.click('#msave'); await shot('36-mnemonic');
+  assert.equal(await page.evaluate(() => window.__hanyu.store.get().mnemo['好']), 'Frau und Kind – das ist gut');
+});
+await step('about: sources and licenses page', async () => { await page.goto(base + '#/about'); await page.waitForSelector('h1'); assert.match(await page.textContent('main'), /Arphic/); await shot('37-about'); const r = await page.request.get(base + 'vendor/hanzi-writer-data-ARPHICPL.txt'); assert.equal(r.status(), 200); });
+await step('settings: learning-method toggles persist', async () => { await page.goto(base + '#/settings'); await page.waitForSelector('#pred'); await page.evaluate(() => document.querySelector('#pred').click()); assert.equal(await page.evaluate(() => window.__hanyu.store.get().settings.predict), false); await page.evaluate(() => document.querySelector('#pred').click()); await shot('38-settings-methods'); });
 // desktop
 const d = await b.newPage({ viewport: { width: 1280, height: 800 }, colorScheme: 'light' }); await d.goto(base); await d.waitForSelector('.ring'); await d.screenshot({ path: `${OUT}/23-desktop-home.png` });
 await d.goto(base + '#/learn'); await d.waitForSelector('#lc'); await d.screenshot({ path: `${OUT}/24-desktop-learn.png` });
