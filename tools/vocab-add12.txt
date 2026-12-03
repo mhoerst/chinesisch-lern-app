@@ -1,0 +1,17 @@
+#1
+猫|mao1|Katze|我家有一只猫。|Wir haben eine Katze.
+没|mei2|nicht (haben); Verneinung der Vergangenheit|我昨天没去学校。|Ich bin gestern nicht in die Schule gegangen.
+#2
+船|chuan2|Schiff, Boot|我们坐船去那个小岛。|Wir fahren mit dem Schiff zu der kleinen Insel.
+公斤|gong1 jin1|Kilogramm|我买了两公斤苹果。|Ich habe zwei Kilo Äpfel gekauft.
+号|hao4|Datum (Tag im Monat); Nummer|今天几号？|Der Wievielte ist heute?
+欢迎|huan1 ying2|willkommen heißen; Willkommen|欢迎你来我家。|Willkommen bei mir zu Hause.
+回答|hui2 da2|antworten; Antwort|请回答我的问题。|Bitte beantworte meine Frage.
+男人|nan2 ren2|Mann|那个男人是我的老师。|Dieser Mann ist mein Lehrer.
+女人|nv3 ren2|Frau|那个女人在看书。|Die Frau dort liest ein Buch.
+踢|ti1|treten, (Fußball) spielen|他喜欢踢足球。|Er spielt gern Fußball.
+为|wei4|für, wegen (wei4: 为…服务)|我们都为你高兴。|Wir freuen uns alle für dich.
+向|xiang4|nach, in Richtung, zu|请向左走。|Gehen Sie bitte nach links.
+元|yuan2|Yuan (Währung)|这本书二十元。|Dieses Buch kostet zwanzig Yuan.
+张|zhang1|Zählwort für flache Dinge (Papier, Tisch, Bett)|我有一张中国地图。|Ich habe eine Chinakarte.
+自行车|zi4 xing2 che1|Fahrrad|我每天骑自行车上班。|Ich fahre jeden Tag mit dem Fahrrad zur Arbeit.

@@ -1,0 +1,75 @@
+# Satzbau-Übungen. Zeile: Stufe|Wörter durch Leerzeichen getrennt|Deutsch|Grammatik-Stichwort
+1|我 是 学生|Ich bin Student.|是-Satz
+1|他 不 是 老师|Er ist kein Lehrer.|Verneinung 不
+1|你 是 德国人 吗|Bist du Deutscher?|Frage mit 吗
+1|我 很 忙|Ich bin sehr beschäftigt.|Adjektiv mit 很
+1|你 叫 什么 名字|Wie heißt du?|Fragewort an Antwortstelle
+1|我 有 两 个 哥哥|Ich habe zwei ältere Brüder.|有 + Zählwort
+1|我 没有 钱|Ich habe kein Geld.|Verneinung 没有
+1|他 今天 在 家 学习|Er lernt heute zu Hause.|Zeit – Ort – Verb
+1|我们 明天 去 北京|Wir fahren morgen nach Peking.|Zeitangabe vor dem Verb
+1|她 在 商店 买 东西|Sie kauft im Geschäft ein.|在 + Ort vor dem Verb
+1|我 喜欢 喝 茶|Ich trinke gern Tee.|Verb + Verb
+1|我 想 吃 米饭|Ich möchte Reis essen.|想 + Verb
+1|你 会 说 汉语 吗|Kannst du Chinesisch sprechen?|会 + Verb
+1|我 的 手机 在 桌子 上|Mein Handy liegt auf dem Tisch.|的 und Ortsangabe
+1|这 是 我 的 书|Das ist mein Buch.|Possessiv 的
+1|他们 都 是 学生|Sie sind alle Studenten.|都 vor dem Verb
+1|现在 几 点|Wie spät ist es jetzt?|Uhrzeit-Frage
+1|我 昨天 看 了 一 个 电影|Ich habe gestern einen Film gesehen.|了 für Abgeschlossenes
+1|你 在 做 什么|Was machst du gerade?|在 + Verb (Verlaufsform)
+1|你 去 过 中国 吗|Warst du schon einmal in China?|过 (Erfahrung)
+1|这 个 多少 钱|Wie viel kostet das?|多少 钱
+1|我 家 有 四 口 人|In meiner Familie gibt es vier Personen.|Zählwort 口
+1|请 你 再 说 一 遍|Sag es bitte noch einmal.|请 + Verb
+1|我 不 想 去|Ich will nicht gehen.|不 vor 想
+2|我 比 他 高|Ich bin größer als er.|比-Vergleich
+2|他 比 我 大 两 岁|Er ist zwei Jahre älter als ich.|比 mit Unterschied
+2|他 跑 得 很 快|Er rennt sehr schnell.|得-Ergänzung
+2|她 说 汉语 说 得 很 好|Sie spricht sehr gut Chinesisch.|Verb-Objekt-Verb-得
+2|我 在 学 汉语|Ich lerne gerade Chinesisch.|在 + Verb
+2|他 正在 吃饭|Er isst gerade.|正在
+2|我 给 妈妈 打 电话|Ich rufe meine Mutter an.|给 + Person
+2|你 能 帮 我 吗|Kannst du mir helfen?|能 / 帮
+2|我 要 去 医院|Ich muss ins Krankenhaus.|要 + Verb
+2|我 想 去 商店 买 东西|Ich möchte einkaufen gehen.|Verbkette
+2|因为 下雨 所以 我 没 去|Weil es regnet, bin ich nicht gegangen.|因为 … 所以 …
+2|我们 一起 去 吧|Gehen wir zusammen.|吧 (Vorschlag)
+2|他 没 来 上班|Er ist nicht zur Arbeit gekommen.|没 + Verb
+2|你 先 走 我 马上 来|Geh du zuerst, ich komme gleich.|先 und 马上
+2|从 这儿 到 学校 很 近|Von hier bis zur Schule ist es nah.|从 … 到 …
+2|学校 离 我 家 很 远|Die Schule ist weit von meinem Haus entfernt.|离
+2|我 已经 吃 完 了|Ich habe schon aufgegessen.|已经 … 了
+2|他 还 没 回家|Er ist noch nicht nach Hause gekommen.|还没
+2|你 觉得 这 个 怎么样|Wie findest du das?|怎么样
+2|我们 要 去 的 地方 很 远|Der Ort, zu dem wir fahren, ist weit weg.|Relativsatz mit 的
+2|这 个 比 那 个 贵|Das hier ist teurer als das dort.|比 mit Adjektiv
+2|我 每 天 都 坐 公共汽车|Ich fahre jeden Tag mit dem Bus.|每天 都
+2|他 一 边 吃饭 一 边 看 电视|Er isst und schaut dabei fern.|一边 … 一边 …
+3|请 把 门 关 上|Bitte mach die Tür zu.|把-Satz
+3|我 把 作业 做 完 了|Ich habe die Hausaufgaben fertig gemacht.|把 + Ergebnis
+3|我 的 手机 被 朋友 借 走 了|Mein Handy wurde von einem Freund ausgeliehen.|被-Passiv
+3|如果 明天 下雨 我们 就 不 去 了|Wenn es morgen regnet, gehen wir nicht.|如果 … 就 …
+3|虽然 很 累 但是 我 很 高兴|Obwohl ich müde bin, bin ich froh.|虽然 … 但是 …
+3|你 喝 茶 还是 喝 咖啡|Trinkst du Tee oder Kaffee?|还是 in Fragen
+3|我们 坐 地铁 或者 打车|Wir nehmen die U-Bahn oder ein Taxi.|或者 in Aussagen
+3|雨 越 下 越 大|Der Regen wird immer stärker.|越 … 越 …
+3|除了 他 大家 都 来 了|Außer ihm sind alle gekommen.|除了 … 都 …
+3|他 十 点 才 起床|Er steht erst um zehn Uhr auf.|才 (spät)
+3|他 八 点 就 到 了|Er war schon um acht da.|就 (früh)
+3|为了 学 汉语 他 来到 中国|Um Chinesisch zu lernen, kam er nach China.|为了
+3|他 高兴 地 说 谢谢|Er sagte erfreut danke.|地 vor dem Verb
+3|先 吃饭 然后 看 电影|Erst essen, dann Film schauen.|先 … 然后 …
+3|我 认为 这 个 办法 很 好|Ich finde, das ist eine gute Methode.|认为
+3|你 应该 多 休息|Du solltest mehr ausruhen.|应该
+3|他 一直 在 等 你|Er wartet die ganze Zeit auf dich.|一直 + 在
+3|我 以为 你 已经 回家 了|Ich dachte, du wärst schon nach Hause gegangen.|以为
+3|关于 历史 我 知道 得 不 多|Über Geschichte weiß ich nicht viel.|关于
+3|他 跟 朋友 一起 去 爬山|Er geht mit Freunden wandern.|跟 … 一起
+3|天气 变 冷 了 你 要 小心 感冒|Es ist kälter geworden, pass auf, dass du dich nicht erkältest.|变 … 了
+3|这 里 的 环境 比 以前 好 多 了|Die Umgebung hier ist viel besser als früher.|比 … 多了
+3|我 终于 找到 工作 了|Ich habe endlich Arbeit gefunden.|终于
+3|你 一定 要 注意 安全|Du musst unbedingt auf die Sicherheit achten.|一定 要
+3|他 对 音乐 很 有 兴趣|Er interessiert sich sehr für Musik.|对 … 有兴趣
+3|我 觉得 汉语 比 英语 难|Ich finde Chinesisch schwerer als Englisch.|觉得 + 比
+3|请 你 把 窗户 打开|Mach bitte das Fenster auf.|把 + Ergebnis
