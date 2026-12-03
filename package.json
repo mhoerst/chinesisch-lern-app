@@ -1,0 +1,23 @@
+{
+ "name": "chinesisch-lern-app",
+ "version": "1.0.0",
+ "description": "Hanyu Lernen – Chinesisch HSK 1–2 PWA",
+ "main": "index.js",
+ "scripts": {
+  "build": "node tools/build.mjs",
+  "test": "node --test tests/srs.test.js tests/data.test.js",
+  "e2e": "node tests/e2e.mjs"
+ },
+ "keywords": [],
+ "author": "",
+ "license": "MIT",
+ "type": "module",
+ "dependencies": {
+  "hanzi-writer": "^3.7.3",
+  "hanzi-writer-data": "^2.0.1",
+  "pinyin-pro": "^3.29.5"
+ },
+ "devDependencies": {
+  "playwright": "^1.65.2"
+ }
+}
